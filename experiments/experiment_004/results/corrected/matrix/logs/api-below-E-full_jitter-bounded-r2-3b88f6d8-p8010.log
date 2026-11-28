@@ -1,0 +1,415 @@
+INFO:     Started server process [75960]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64119 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64119 - "GET /lab/experiment-004/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /lab/experiment-004/reset-metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/7ec522ae-1b0e-4993-8918-4f9df3dba414/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/67def862-2a3d-440e-a351-e879f10484ab/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/3b9203c9-2f69-4564-9ff1-bfe95800a608/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/471f5337-a8f7-40ec-889a-9c12edef4bf2/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/86bd24d4-3555-40a0-ad5c-d7275faa2fa3/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/08b44ee8-7c8e-442e-9be5-4fbdbc0fb9d2/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/2c0199fb-7edb-48c1-bb86-e65cb8eccdff/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /accounts/b9ea72b4-f4c3-4233-96cc-e3d8c4861196/fund HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /lab/experiment-004/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64134 - "POST /transfers HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:64131 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64125 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64128 - "POST /transfers HTTP/1.1" 201 Created
+INFO:     127.0.0.1:64120 - "GET /lab/experiment-004/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /lab/experiment-004/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64120 - "GET /lab/experiment-004/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [75960]

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "experiments/experiment_004/results/corrected/pilot/pilot-A-none-off-r1.json",
+    "cell": "pilot-A-none-off",
+    "strategy": "A",
+    "rep": 1,
+    "completed": 90,
+    "attempts": 90,
+    "server_commits": 90,
+    "quiescent": true,
+    "violations": 0,
+    "duplicates": 0,
+    "p99_http_wall_ms": 124.393,
+    "exit_status": -15
+  },
+  {
+    "file": "experiments/experiment_004/results/corrected/pilot/pilot-B-immediate-off-r1.json",
+    "cell": "pilot-B-immediate-off",
+    "strategy": "B",
+    "rep": 1,
+    "completed": 90,
+    "attempts": 90,
+    "server_commits": 90,
+    "quiescent": true,
+    "violations": 0,
+    "duplicates": 0,
+    "p99_http_wall_ms": 116.618,
+    "exit_status": -15
+  },
+  {
+    "file": "experiments/experiment_004/results/corrected/pilot/pilot-D-none-bounded-r1.json",
+    "cell": "pilot-D-none-bounded",
+    "strategy": "D",
+    "rep": 1,
+    "completed": 90,
+    "attempts": 90,
+    "server_commits": 90,
+    "quiescent": true,
+    "violations": 0,
+    "duplicates": 0,
+    "p99_http_wall_ms": 116.849,
+    "exit_status": -15
+  }
+]

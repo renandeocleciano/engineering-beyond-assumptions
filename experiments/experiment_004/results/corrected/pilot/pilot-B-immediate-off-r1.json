@@ -1,0 +1,399 @@
+{
+  "admission_strategy": "off",
+  "api_process": {
+    "config_at_start": {
+      "admission": "off",
+      "db_max_overflow": 5,
+      "db_pool_size": 5,
+      "db_pool_timeout": 2.0,
+      "latency_mode": "holding_connection",
+      "latency_ms": 100.0,
+      "max_inflight": 8,
+      "queue_wait_ms": 50.0
+    },
+    "log_path": "experiments/experiment_004/results/corrected/pilot/logs/api-pilot-B-immediate-off-r1-823f117a-p8010.log",
+    "pid": 74519,
+    "port": 8010
+  },
+  "api_process_stop": {
+    "exit_status": -15,
+    "forced_kill": false,
+    "log_path": "experiments/experiment_004/results/corrected/pilot/logs/api-pilot-B-immediate-off-r1-823f117a-p8010.log",
+    "pid": 74519,
+    "port": 8010,
+    "port_still_owned_by": null,
+    "uptime_s": 5.883
+  },
+  "attempts": {
+    "client_queue_wait_ms": {
+      "p50": 0.002,
+      "p95": 0.002,
+      "p99": 0.011,
+      "sample_count": 90
+    },
+    "failure_classes": {
+      "success": 90
+    },
+    "http_429": 0,
+    "http_503": 0,
+    "http_wall_latency_ms": {
+      "p50": 113.867,
+      "p95": 116.422,
+      "p99": 116.618,
+      "sample_count": 90
+    },
+    "latency_all_attempts_ms": {
+      "p50": 113.869,
+      "p95": 116.424,
+      "p99": 116.62,
+      "sample_count": 90
+    },
+    "latency_success_attempts_ms": {
+      "p50": 113.867,
+      "p95": 116.422,
+      "p99": 116.618,
+      "sample_count": 90
+    },
+    "retry_attempts": 0,
+    "retry_backoff_ms": {
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "sample_count": 0
+    },
+    "status_counts": {
+      "201": 90
+    },
+    "timeout_overshoot_ms": {
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "sample_count": 0
+    },
+    "timeouts": 0,
+    "total_attempts": 90
+  },
+  "base_url": "http://127.0.0.1:8010",
+  "cell_name": "pilot-B-immediate-off",
+  "database": {
+    "admission_after": {
+      "admission_wait_ms": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "sample_count": 0
+      },
+      "admitted": 0,
+      "inflight": 0,
+      "peak_inflight": 0,
+      "rejected": 0,
+      "timed_out_waiting": 0
+    },
+    "admission_before": {
+      "admission_wait_ms": {
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "sample_count": 0
+      },
+      "admitted": 0,
+      "inflight": 0,
+      "peak_inflight": 0,
+      "rejected": 0,
+      "timed_out_waiting": 0
+    },
+    "cell": {
+      "committed_idempotency_records": 90,
+      "committed_transfer_ids_sample": [
+        "0594f098-e032-4368-8ba8-2530a0f6c2ce",
+        "05feca7e-19d1-4589-900c-658e2522c73e",
+        "08b6870b-c436-4343-a293-00f0e03073ad",
+        "09ad6bf3-a8b8-4198-8b6c-00b2414c0816",
+        "09d2d7ad-061c-417e-9dc7-51691c60dc0d",
+        "0c0f9c7a-0b11-430f-844d-f26ba4643f36",
+        "0ca18585-9e84-4f4f-83d0-5d3c6aa26879",
+        "0d792930-ede0-4730-a0d7-aff1297728f5",
+        "100018ab-7c3e-43c0-9f6b-c997a81b68be",
+        "19a63ab4-9cb1-4970-8a8b-aafa56eb3358",
+        "1b1dcc99-d4e3-457f-8607-ee130f625593",
+        "1ccfe1cc-610a-41d7-a563-2cef303ddccb",
+        "1cf553dc-8520-43be-a018-ac6b245b1e39",
+        "1da3dd7c-23d7-4c7f-9496-e690c00bf378",
+        "20ad6be3-441c-4e0f-8732-eba1ada0bddc",
+        "229f789f-a531-46c3-aec7-dc320929a6f8",
+        "23eeef55-b0ba-40c6-a7be-7e5ba2dd0e0c",
+        "299d3a23-0599-477c-922b-c9fc588c6112",
+        "2e20d3c6-a8ce-40f3-a7a6-051bfc46f278",
+        "31ab64ea-9edb-4cb9-90cf-19602c794103"
+      ],
+      "distinct_committed_transfer_ids": 90,
+      "duplicate_idempotency_record_groups": 0,
+      "duplicate_key_transfer_id_groups": 0,
+      "idempotency_key_prefix": "e4-pilot-B-immediate-off-r1-823f117a-m-",
+      "run_id": "pilot-B-immediate-off-r1-823f117a"
+    },
+    "duplicate_transfer_effects": 0,
+    "global_idempotency_records_total": 105,
+    "global_transfers_total": 105,
+    "lock_wait_attribution": "partial_via_pg_stat_activity_only",
+    "pool_metrics_after": {
+      "acquisition_failures": 0,
+      "checked_out": 0,
+      "checkins": 258,
+      "checkout_wait_ms": {
+        "p50": 0.002,
+        "p95": 0.002,
+        "p99": 7.237,
+        "sample_count": 258
+      },
+      "checkouts": 258,
+      "hold_duration_ms": {
+        "p50": 1.488,
+        "p95": 112.042,
+        "p99": 112.509,
+        "sample_count": 258
+      },
+      "peak_checked_out": 4,
+      "pool_timeouts": 0
+    },
+    "pool_metrics_before": {
+      "acquisition_failures": 0,
+      "checked_out": 0,
+      "checkins": 48,
+      "checkout_wait_ms": {
+        "p50": 0.001,
+        "p95": 0.002,
+        "p99": 9.219,
+        "sample_count": 48
+      },
+      "checkouts": 48,
+      "hold_duration_ms": {
+        "p50": 1.18,
+        "p95": 5.181,
+        "p99": 7.742,
+        "sample_count": 48
+      },
+      "peak_checked_out": 1,
+      "pool_timeouts": 0
+    },
+    "post_activity": {
+      "active_sessions": 1,
+      "idle_in_transaction_sessions": 0,
+      "lock_wait_sessions": 0
+    },
+    "pre_activity": {
+      "active_sessions": 1,
+      "idle_in_transaction_sessions": 0,
+      "lock_wait_sessions": 0
+    }
+  },
+  "duration_s": 3.0,
+  "elapsed_wall_s": 4.586,
+  "ended_at": "2026-11-28T19:10:46.446135+00:00",
+  "evidence_generation": "corrected",
+  "experiment_id": "004",
+  "fastapi_version": "0.165.0",
+  "fault_injection": {
+    "lab_enabled": true,
+    "latency_mode": "holding_connection",
+    "latency_ms": 100.0
+  },
+  "financial_invariants": {
+    "provisional": false,
+    "report": {
+      "balance_discrepancy_minor": 0,
+      "balance_mismatches": 0,
+      "currency_mismatches": 0,
+      "customer_balance_mismatches": 0,
+      "funding_account_mismatches": 0,
+      "fundings_without_entries": 0,
+      "ledger_sum": 0,
+      "transfer_account_mismatches": 0,
+      "transfers_without_entries": 0,
+      "treasury_balance_mismatches": 0,
+      "unbalanced_fundings": 0,
+      "unbalanced_transfers": 0
+    },
+    "violations": 0
+  },
+  "generator": {
+    "arrival_model": "open_loop",
+    "attempt_limit_waits": 0,
+    "attempt_timeout_s": 0.25,
+    "interval_s": 0.03333333333333333,
+    "latency_from": "http_wall=request_start_to_response; attempt=http_wall+attempt_sem_wait; logical=start_to_terminal",
+    "limits": {
+      "http_max_connections": 100,
+      "http_max_keepalive": 50,
+      "max_awaiting_retry": 2000,
+      "max_concurrent_attempts": 500,
+      "max_in_flight_logical": 2000,
+      "max_pending_scheduled": 2000
+    },
+    "logical_deadline_ms": 2000.0,
+    "max_in_flight_attempts_seen": 4,
+    "mean_queue_delay_ms": 1.021,
+    "measured_logical_scheduled": 90,
+    "missed_arrivals": 0,
+    "pending_limit_drops": 0,
+    "retry_policy": "immediate",
+    "run_id": "pilot-B-immediate-off-r1-823f117a",
+    "schedule_lag_ms": {
+      "max": 1.19,
+      "p50": 1.125,
+      "p95": 1.143,
+      "p99": 1.19,
+      "sample_count": 90
+    },
+    "seed": 43,
+    "warmup_logical": 15
+  },
+  "git_commit_sha": "3da052c1466498c04e7cd90985f9952e3fbc4be4",
+  "host": {
+    "cpu_count": 10,
+    "processor": "arm",
+    "shared_resources_note": "generator and API share this host unless orchestrated separately",
+    "system": "Darwin"
+  },
+  "known_missing_measurements": [
+    "http_connection_acquire_wait_not_separately_instrumented_in_httpx",
+    "host_cpu_percent_not_sampled",
+    "docker_limits_not_auto_detected"
+  ],
+  "logical_operations": {
+    "completed": 90,
+    "dispatched": 90,
+    "dropped_pending": 0,
+    "failed": 0,
+    "latency_all_logical_ms": {
+      "p50": 113.88,
+      "p95": 116.434,
+      "p99": 116.631,
+      "sample_count": 90
+    },
+    "latency_success_logical_ms": {
+      "p50": 113.88,
+      "p95": 116.434,
+      "p99": 116.631,
+      "sample_count": 90
+    },
+    "logical_deadline_exhausted": 0,
+    "operations_with_retry": 0,
+    "retry_budget_exhausted": 0,
+    "retry_exhausted": 0,
+    "scheduled": 90,
+    "terminal_failure_without_retry": 0,
+    "unknown": 0
+  },
+  "matrix": {
+    "latency_mode": "holding_connection",
+    "latency_ms": 100.0,
+    "max_overflow": 5,
+    "pool_size": 5,
+    "theoretical_hold_ops_per_s": 100.0
+  },
+  "metric_semantics_version": 2,
+  "offered_rps": 30.0,
+  "outcome_classification": {
+    "client_confirmed_and_committed_lower_bound": 90,
+    "client_confirmed_completions": 90,
+    "client_known_business_failures": 0,
+    "client_unknown_outcomes": 0,
+    "note": "Client timeout is not classified as a confirmed rollback. server_committed_minus_client_confirmed is a lower-bound gap indicator.",
+    "server_commits_for_run": 90,
+    "server_committed_minus_client_confirmed": 0
+  },
+  "pool_config": {
+    "max_overflow": 5,
+    "pool_size": 5,
+    "pool_timeout": 2.0
+  },
+  "postgresql_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "python_version": "3.13.11",
+  "rates": {
+    "attempts_per_s": 30.0,
+    "completed_logical_per_s": 30.0,
+    "dispatched_logical_per_s": 30.0,
+    "offered_logical_per_s": 30.0
+  },
+  "recovery": {
+    "drain_samples": [
+      {
+        "checked_out": 0,
+        "inflight": 0,
+        "t_s": 0.006
+      },
+      {
+        "checked_out": 0,
+        "inflight": 0,
+        "t_s": 0.062
+      }
+    ],
+    "drain_waited_s": 0.062,
+    "final_lab_metrics": {
+      "admission": {
+        "admission_wait_ms": {
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "sample_count": 0
+        },
+        "admitted": 0,
+        "inflight": 0,
+        "peak_inflight": 0,
+        "rejected": 0,
+        "timed_out_waiting": 0
+      },
+      "config": {
+        "admission": "off",
+        "db_max_overflow": 5,
+        "db_pool_size": 5,
+        "db_pool_timeout": 2.0,
+        "latency_mode": "holding_connection",
+        "latency_ms": 100.0,
+        "max_inflight": 8,
+        "queue_wait_ms": 50.0
+      },
+      "pool": {
+        "acquisition_failures": 0,
+        "checked_out": 0,
+        "checkins": 258,
+        "checkout_wait_ms": {
+          "p50": 0.002,
+          "p95": 0.002,
+          "p99": 7.237,
+          "sample_count": 258
+        },
+        "checkouts": 258,
+        "hold_duration_ms": {
+          "p50": 1.488,
+          "p95": 112.042,
+          "p99": 112.509,
+          "sample_count": 258
+        },
+        "peak_checked_out": 4,
+        "pool_timeouts": 0
+      }
+    },
+    "quiescent": true,
+    "recovery_time_s": 0.062,
+    "remaining_work": {
+      "admission_inflight": 0,
+      "pool_checked_out": 0
+    }
+  },
+  "recovery_s": 1.0,
+  "repetition": 1,
+  "retry_amplification_factor": 1.0,
+  "retry_strategy": "immediate",
+  "run_id": "pilot-B-immediate-off-r1-823f117a",
+  "scenario": "corrected-pilot-B-immediate-off",
+  "seed": 43,
+  "sqlalchemy_version": "2.1.9",
+  "started_at": "2026-11-28T19:10:41.795662+00:00",
+  "strategy_label": "B",
+  "uvicorn_workers": 1,
+  "warmup_s": 0.5,
+  "working_tree_dirty": true,
+  "workload": "independent"
+}

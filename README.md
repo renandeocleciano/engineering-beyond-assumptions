@@ -23,6 +23,7 @@ The goal is not to demonstrate that one technology is universally better than an
 | **001 — PostgreSQL concurrent writes** | What happens when concurrent transactions update a shared counter? | Phase 1 and Phase 2 recorded | [Protocol and results](experiments/experiment_001/README.md) |
 | **002 — Transaction API** | Which transfer strategies keep balances and ledger entries correct under concurrency? | Recorded | [Protocol and results](experiments/experiment_002/README.md) |
 | **003 — Idempotency under concurrency** | What happens when a transfer commits but the client times out or retries? | Recorded | [Protocol and results](experiments/experiment_003/README.md) |
+| **004 — Retries and overload** | Can retries amplify outages, and can admission control preserve tail latency? | Remediated + corrected matrix | [Protocol and results](experiments/experiment_004/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -63,6 +64,10 @@ A test that loaded the same balance in two sessions and then funded both reprodu
 Experiment 003 is **recorded**. `POST /transfers` requires an `Idempotency-Key`. The reservation and transfer commit in one PostgreSQL transaction under a unique `(scope, key)` constraint. On 2026-11-27, sequential and concurrent equivalent retries produced one transfer per key; lost-response recovery replayed the original result 20/20 times. Unsafe retries and a deterministic naive check-then-insert race duplicated movements while still reconciling per-transfer ledger invariants.
 
 Publication evidence (schema v2 JSON) lives under [`experiments/experiment_003/results/`](experiments/experiment_003/results/). Benchmarks are **service-level**, **single-run**, and **not HTTP throughput**. Traffic cells use 2 warmup + 40 measured iterations; `committed_transfers` includes warmup rows. Keys are laboratory-wide with **no authentication**—a non-production limitation. Protocol, reproduction commands, and limitations: [Experiment 003](experiments/experiment_003/README.md). Independent audit: [technical evidence report](docs/experiment-003-technical-evidence-report.md).
+
+### Experiment 004: retries, overload, and admission control
+
+Experiment 004 is **remediated**. The preliminary pilot slept after `Session()` without checking out a pool connection (lazy SQLAlchemy checkout), which invalidated the “100 ms hold ⇒ ≤100 ops/s” bound. Corrected `holding_connection` eagerly checks out, then sleeps. Cold-start orchestration runs a fresh API PID and truncated lab DB per cell. With a true 100 ms hold and pool 5+5 (≈100 ops/s capacity), below/near-capacity loads complete without retries; at ~200/s without admission, completions collapse to zero under pool wait vs client timeout; bounded admission preserves ~120 ms p99 and stable useful completions by rejecting excess work. Idempotency prevented duplicate financial effects. Preliminary JSON is retained under `results/pilot/`; corrected evidence is under `results/corrected/`. Protocol: [Experiment 004](experiments/experiment_004/README.md). Audit of the preliminary set: [technical evidence report](docs/experiment-004-technical-evidence-report.md).
 
 ## Architecture at a glance
 
@@ -176,7 +181,7 @@ alembic upgrade head
 
 ## Reproduce the experiments
 
-See **[Experiment 001](experiments/experiment_001/README.md)**, **[Experiment 002](experiments/experiment_002/README.md)**, and **[Experiment 003](experiments/experiment_003/README.md)** for the benchmark procedures. Experiment 003 reproduction writes JSON under `experiments/experiment_003/results/v2-publication/` (see that README). Run the tests and benchmarks using the documented configuration rather than relying on results from another machine.
+See **[Experiment 001](experiments/experiment_001/README.md)**, **[Experiment 002](experiments/experiment_002/README.md)**, **[Experiment 003](experiments/experiment_003/README.md)**, and **[Experiment 004](experiments/experiment_004/README.md)** for the benchmark procedures. Experiment 003 reproduction writes JSON under `experiments/experiment_003/results/v2-publication/`. Experiment 004 requires a separate API process and an open-loop HTTP generator. Run the tests and benchmarks using the documented configuration rather than relying on results from another machine.
 
 When comparing runs, record at least:
 
@@ -215,4 +220,4 @@ The following are **planned areas of investigation**, not a promise that each te
 
 Engineering Beyond Assumptions is built as a practical, public portfolio of backend engineering work. It reflects an approach grounded in hands-on implementation, production reliability, and explicit technical trade-offs. All example data and scenarios are synthetic; they are not a reproduction of proprietary systems.
 
-**Start with the evidence:** [Experiment 001](experiments/experiment_001/README.md) · [Experiment 002](experiments/experiment_002/README.md) · [Experiment 003](experiments/experiment_003/README.md) · [Architecture decisions](docs/adr)
+**Start with the evidence:** [Experiment 001](experiments/experiment_001/README.md) · [Experiment 002](experiments/experiment_002/README.md) · [Experiment 003](experiments/experiment_003/README.md) · [Experiment 004](experiments/experiment_004/README.md) · [Architecture decisions](docs/adr)

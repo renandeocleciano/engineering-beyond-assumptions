@@ -1,5 +1,6 @@
 """HTTP contracts for laboratory accounts and transfers."""
 
+from collections.abc import Iterator
 from datetime import datetime
 from typing import Annotated
 from uuid import UUID
@@ -8,7 +9,9 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.orm import Session
 
-from app.db import get_session
+from app.config import Settings
+from app.db import SessionLocal, get_session, pool_metrics
+from app.ledger.admission import overload_status_and_headers, transfer_admission
 from app.ledger.errors import (
     AccountNotFound,
     AccountUnavailable,
@@ -20,6 +23,11 @@ from app.ledger.errors import (
 from app.ledger.faults import maybe_fault
 from app.ledger.fingerprint import validate_idempotency_key
 from app.ledger.idempotency import execute_idempotent_transfer
+from app.ledger.lab_latency import (
+    inject_before_db,
+    inject_holding_connection,
+    inject_session_created_before_checkout,
+)
 from app.ledger.models import Account, Funding, LedgerEntry, Transfer
 from app.ledger.service import (
     create_customer_account,
@@ -32,6 +40,31 @@ from app.ledger.service import (
 router = APIRouter()
 SessionDep = Annotated[Session, Depends(get_session)]
 _CURRENCY = Field(pattern=r"^[A-Z]{3}$")
+
+
+def get_transfer_session() -> Iterator[Session]:
+    """Admit first, then open a DB session. Lab latency modes are explicit.
+
+    ``holding_connection`` forces a pool checkout before sleeping.
+    ``session_created_before_checkout`` preserves the original pilot sleep that
+    did not hold a physical connection (SQLAlchemy lazy checkout).
+    """
+    with transfer_admission.permit() as admitted:
+        if not admitted:
+            status, headers = overload_status_and_headers()
+            raise HTTPException(
+                status_code=status,
+                detail="laboratory admission control rejected transfer",
+                headers=headers,
+            )
+        inject_before_db()
+        with SessionLocal() as session:
+            inject_session_created_before_checkout()
+            inject_holding_connection(session)
+            yield session
+
+
+TransferSessionDep = Annotated[Session, Depends(get_transfer_session)]
 
 
 class AccountCreate(BaseModel):
@@ -150,7 +183,7 @@ def post_fund(account_id: UUID, payload: FundRequest, session: SessionDep) -> Fu
 @router.post("/transfers", response_model=TransferResponse)
 def post_transfer(
     payload: TransferCreate,
-    session: SessionDep,
+    session: TransferSessionDep,
     response: Response,
     idempotency_key: Annotated[str | None, Header(alias="Idempotency-Key")] = None,
 ) -> TransferResponse:
@@ -201,6 +234,38 @@ def post_transfer(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     response.status_code = 200 if outcome.replay else 201
     return _transfer_response(outcome.transfer, idempotent_replay=outcome.replay)
+
+
+@router.get("/lab/experiment-004/metrics")
+async def experiment_004_metrics() -> dict[str, object]:
+    """Lab observability. Async so it stays reachable when sync handlers saturate threads."""
+    settings = Settings()
+    if not settings.experiment_004_lab:
+        raise HTTPException(status_code=404, detail="Experiment 004 lab mode is disabled")
+    return {
+        "admission": transfer_admission.stats.snapshot(),
+        "pool": pool_metrics.snapshot(),
+        "config": {
+            "admission": settings.experiment_004_admission,
+            "max_inflight": settings.experiment_004_max_inflight,
+            "queue_wait_ms": settings.experiment_004_queue_wait_ms,
+            "latency_mode": settings.experiment_004_latency_mode,
+            "latency_ms": settings.experiment_004_latency_ms,
+            "db_pool_size": settings.db_pool_size,
+            "db_max_overflow": settings.db_max_overflow,
+            "db_pool_timeout": settings.db_pool_timeout,
+        },
+    }
+
+
+@router.post("/lab/experiment-004/reset-metrics")
+async def experiment_004_reset_metrics() -> dict[str, str]:
+    settings = Settings()
+    if not settings.experiment_004_lab:
+        raise HTTPException(status_code=404, detail="Experiment 004 lab mode is disabled")
+    transfer_admission.reload()
+    pool_metrics.reset()
+    return {"status": "reset"}
 
 
 @router.get("/transfers/{transfer_id}", response_model=TransferResponse)
