@@ -24,6 +24,7 @@ The goal is not to demonstrate that one technology is universally better than an
 | **002 — Transaction API** | Which transfer strategies keep balances and ledger entries correct under concurrency? | Recorded | [Protocol and results](experiments/experiment_002/README.md) |
 | **003 — Idempotency under concurrency** | What happens when a transfer commits but the client times out or retries? | Recorded | [Protocol and results](experiments/experiment_003/README.md) |
 | **004 — Retries and overload** | Can retries amplify outages, and can admission control preserve tail latency? | Remediated + corrected matrix | [Protocol and results](experiments/experiment_004/README.md) |
+| **005 — Provider uncertainty** | What happens when a provider charge succeeds but the response is lost? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_005/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -69,19 +70,38 @@ Publication evidence (schema v2 JSON) lives under [`experiments/experiment_003/r
 
 Experiment 004 is **remediated**. The preliminary pilot slept after `Session()` without checking out a pool connection (lazy SQLAlchemy checkout), which invalidated the “100 ms hold ⇒ ≤100 ops/s” bound. Corrected `holding_connection` eagerly checks out, then sleeps. Cold-start orchestration runs a fresh API PID and truncated lab DB per cell. With a true 100 ms hold and pool 5+5 (≈100 ops/s capacity), below/near-capacity loads complete without retries; at ~200/s without admission, completions collapse to zero under pool wait vs client timeout; bounded admission preserves ~120 ms p99 and stable useful completions by rejecting excess work. Idempotency prevented duplicate financial effects. Preliminary JSON is retained under `results/pilot/`; corrected evidence is under `results/corrected/`. Protocol: [Experiment 004](experiments/experiment_004/README.md). Audit of the preliminary set: [technical evidence report](docs/experiment-004-technical-evidence-report.md).
 
+### Experiment 005: external provider uncertainty
+
+Experiment 005 is **recorded** (READY WITH QUALIFICATIONS). An independent
+payment-provider simulator owns `experiments_provider`. Local payments use an
+explicit state machine with durable `UNKNOWN`. Matrix evidence (3 reps): blind
+retry after a lost post-commit response produced 2 provider charges / 1
+duplicate and `MANUAL_REVIEW`; lookup-before-retry and conservative delayed-
+visibility recovery produced 1 charge and `SUCCEEDED`; treating `NOT_FOUND`
+during delayed visibility as safe-to-retry duplicated charges. Protocol:
+[Experiment 005](experiments/experiment_005/README.md). ADR:
+[0006](docs/adr/0006-external-provider-uncertainty-and-reconciliation.md).
+Audit: [technical evidence report](docs/experiment-005-technical-evidence-report.md).
+
 ## Architecture at a glance
 
 ```text
 Client / test runner
         |
         v
-    FastAPI (Python)
+    FastAPI Transaction API
+        |
+        +-- PostgreSQL (counters, accounts, ledger, payments)
+        |
+        | HTTP
+        v
+    Provider simulator FastAPI
         |
         v
- PostgreSQL (counters, accounts, ledger)
+    PostgreSQL (experiments_provider charges)
 
-Experiment runners exercise alternative concurrent-write
-strategies against the database and record their outcomes.
+Experiment runners exercise failure and recovery strategies
+and record local + provider evidence.
 ```
 
 This is intentionally a small starting architecture. Kafka, RabbitMQ, agents, and additional services will be introduced only when an experiment has a clear reason to need them.
@@ -181,7 +201,7 @@ alembic upgrade head
 
 ## Reproduce the experiments
 
-See **[Experiment 001](experiments/experiment_001/README.md)**, **[Experiment 002](experiments/experiment_002/README.md)**, **[Experiment 003](experiments/experiment_003/README.md)**, and **[Experiment 004](experiments/experiment_004/README.md)** for the benchmark procedures. Experiment 003 reproduction writes JSON under `experiments/experiment_003/results/v2-publication/`. Experiment 004 requires a separate API process and an open-loop HTTP generator. Run the tests and benchmarks using the documented configuration rather than relying on results from another machine.
+See **[Experiment 001](experiments/experiment_001/README.md)**, **[Experiment 002](experiments/experiment_002/README.md)**, **[Experiment 003](experiments/experiment_003/README.md)**, **[Experiment 004](experiments/experiment_004/README.md)**, and **[Experiment 005](experiments/experiment_005/README.md)** for the benchmark procedures. Experiment 003 reproduction writes JSON under `experiments/experiment_003/results/v2-publication/`. Experiment 004 requires a separate API process and an open-loop HTTP generator. Experiment 005 requires independent Transaction API and provider processes plus two laboratory databases. Run the tests and benchmarks using the documented configuration rather than relying on results from another machine.
 
 When comparing runs, record at least:
 
@@ -220,4 +240,4 @@ The following are **planned areas of investigation**, not a promise that each te
 
 Engineering Beyond Assumptions is built as a practical, public portfolio of backend engineering work. It reflects an approach grounded in hands-on implementation, production reliability, and explicit technical trade-offs. All example data and scenarios are synthetic; they are not a reproduction of proprietary systems.
 
-**Start with the evidence:** [Experiment 001](experiments/experiment_001/README.md) · [Experiment 002](experiments/experiment_002/README.md) · [Experiment 003](experiments/experiment_003/README.md) · [Experiment 004](experiments/experiment_004/README.md) · [Architecture decisions](docs/adr)
+**Start with the evidence:** [Experiment 001](experiments/experiment_001/README.md) · [Experiment 002](experiments/experiment_002/README.md) · [Experiment 003](experiments/experiment_003/README.md) · [Experiment 004](experiments/experiment_004/README.md) · [Experiment 005](experiments/experiment_005/README.md) · [Architecture decisions](docs/adr)

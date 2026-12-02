@@ -19,3 +19,12 @@ class Settings(BaseSettings):
     # off | before_db | session_created_before_checkout | holding_connection
     experiment_004_latency_mode: str = "off"
     experiment_004_latency_ms: float = 0.0
+
+    # Experiment 005 — external provider uncertainty.
+    experiment_005_lab: bool = False
+    provider_base_url: str = "http://127.0.0.1:8001"
+    provider_http_timeout_s: float = 0.15
+    payment_reconcile_backoff_ms: float = 100.0
+    payment_reconcile_max_attempts: int = 5
+    # Default recovery when the client omits recovery_strategy.
+    payment_default_recovery_strategy: str = "conservative"

@@ -1,0 +1,12 @@
+INFO:     Started server process [35024]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52620 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52621 - "POST /payments HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52621 - "GET /payments/999c50f4-5a7a-42b3-b80b-1a4c0ff9877f/audit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52621 - "GET /payments/999c50f4-5a7a-42b3-b80b-1a4c0ff9877f HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35024]

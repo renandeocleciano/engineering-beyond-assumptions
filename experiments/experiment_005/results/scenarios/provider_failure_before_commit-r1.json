@@ -1,0 +1,101 @@
+{
+  "api_log": "experiments/experiment_005/results/scenarios/logs/api-provider_failure_before_commit-r1-590e2d2e-p8010.log",
+  "api_pid": 35737,
+  "audit": {
+    "attempt_count": 1,
+    "duplicate_external_charges": 0,
+    "events": [
+      {
+        "created_at": "2026-12-02T02:54:47.225610+00:00",
+        "detail": null,
+        "event_type": "intent_created"
+      },
+      {
+        "created_at": "2026-12-02T02:54:47.231343+00:00",
+        "detail": "worker-8894412e",
+        "event_type": "claimed_for_submission"
+      },
+      {
+        "created_at": "2026-12-02T02:54:47.248178+00:00",
+        "detail": "http_502",
+        "event_type": "provider_failed"
+      }
+    ],
+    "idempotency_key": "e5-provider_failure_before_commit-r1-590e2d2e",
+    "merchant_reference": "pay-9cba7a44-3963-4d53-9dbc-4efe07a57dd2",
+    "observed_charges": [],
+    "payment_operation_id": "acc1dd12-9021-4326-b569-c0a312e4d23e",
+    "provider_charge_id": null,
+    "status": "FAILED"
+  },
+  "client_retries": 0,
+  "description": "Authoritative pre-commit failure \u2192 FAILED.",
+  "duplicate_external_charges": 0,
+  "elapsed_s": 0.46152305603027344,
+  "experiment": "005",
+  "fault_mode": "fail_before_commit",
+  "final_local_status": "FAILED",
+  "financial_invariant_violations": [],
+  "git_sha": "6e9b29cb8693bc1d93a5d21f4256b70a3b67c984",
+  "http_status": 201,
+  "initial_status": "FAILED",
+  "local_confirmed_payments": 0,
+  "local_snapshot": {
+    "by_status": {
+      "FAILED": 1
+    },
+    "failed_payments": 1,
+    "local_confirmed_payments": 0,
+    "local_payment_operations": 1,
+    "logical_payment_intentions": 1,
+    "manual_review": 0,
+    "observed_charge_rows": 0,
+    "payments": [
+      {
+        "attempt_count": 1,
+        "id": "acc1dd12-9021-4326-b569-c0a312e4d23e",
+        "idempotency_key": "e5-provider_failure_before_commit-r1-590e2d2e",
+        "merchant_reference": "pay-9cba7a44-3963-4d53-9dbc-4efe07a57dd2",
+        "provider_charge_id": null,
+        "reconciliation_attempts": 0,
+        "recovery_strategy": "conservative",
+        "status": "FAILED"
+      }
+    ],
+    "unknown_outcomes": 0
+  },
+  "logical_payment_intentions": 1,
+  "manual_review": 0,
+  "merchant_reference": "pay-9cba7a44-3963-4d53-9dbc-4efe07a57dd2",
+  "payment_id": "acc1dd12-9021-4326-b569-c0a312e4d23e",
+  "postgres_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "provider_charge_requests": 1,
+  "provider_committed_charges": 0,
+  "provider_enforce_idempotency": false,
+  "provider_log": "experiments/experiment_005/results/scenarios/logs/provider-provider_failure_before_commit-r1-590e2d2e-p8011.log",
+  "provider_pid": 35732,
+  "provider_snapshot": {
+    "charges": [],
+    "provider_committed_charges": 0
+  },
+  "provider_visibility_delay_ms": 0.0,
+  "reconciliation_attempts": 0,
+  "reconciliation_latency_ms": {
+    "count": 0,
+    "mean_ms": null,
+    "note": "insufficient_sample",
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null
+  },
+  "recorded_at": "2026-12-02T02:54:47.291344+00:00",
+  "repetition": 1,
+  "run_id": "provider_failure_before_commit-r1-590e2d2e",
+  "scenario": "provider_failure_before_commit",
+  "status_lookups": 0,
+  "strategy": "conservative",
+  "submit_latency_ms": 43.064875062555075,
+  "unknown_outcomes": 0,
+  "unresolved_payments": 0,
+  "working_tree_dirty": true
+}

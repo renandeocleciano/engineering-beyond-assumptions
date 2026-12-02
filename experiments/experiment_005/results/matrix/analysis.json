@@ -1,0 +1,59 @@
+{
+  "scenarios": {
+    "blind_retry_lost_response": {
+      "any_financial_violations": true,
+      "duplicate_external_charges_max": 1,
+      "duplicate_external_charges_min": 1,
+      "local_confirmed_payments_max": 0,
+      "provider_committed_charges_max": 2,
+      "provider_committed_charges_min": 2,
+      "repetitions": 3,
+      "strategy": "blind_retry",
+      "unknown_outcomes_max": 0
+    },
+    "delayed_visibility_conservative": {
+      "any_financial_violations": false,
+      "duplicate_external_charges_max": 0,
+      "duplicate_external_charges_min": 0,
+      "local_confirmed_payments_max": 1,
+      "provider_committed_charges_max": 1,
+      "provider_committed_charges_min": 1,
+      "repetitions": 3,
+      "strategy": "conservative",
+      "unknown_outcomes_max": 0
+    },
+    "delayed_visibility_unsafe": {
+      "any_financial_violations": true,
+      "duplicate_external_charges_max": 1,
+      "duplicate_external_charges_min": 1,
+      "local_confirmed_payments_max": 0,
+      "provider_committed_charges_max": 2,
+      "provider_committed_charges_min": 2,
+      "repetitions": 3,
+      "strategy": "lookup_then_retry",
+      "unknown_outcomes_max": 0
+    },
+    "lookup_before_retry": {
+      "any_financial_violations": false,
+      "duplicate_external_charges_max": 0,
+      "duplicate_external_charges_min": 0,
+      "local_confirmed_payments_max": 1,
+      "provider_committed_charges_max": 1,
+      "provider_committed_charges_min": 1,
+      "repetitions": 3,
+      "strategy": "lookup_then_retry",
+      "unknown_outcomes_max": 0
+    },
+    "provider_idempotent_control": {
+      "any_financial_violations": false,
+      "duplicate_external_charges_max": 0,
+      "duplicate_external_charges_min": 0,
+      "local_confirmed_payments_max": 1,
+      "provider_committed_charges_max": 1,
+      "provider_committed_charges_min": 1,
+      "repetitions": 3,
+      "strategy": "provider_idempotent",
+      "unknown_outcomes_max": 0
+    }
+  }
+}

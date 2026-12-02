@@ -9,9 +9,11 @@ from sqlalchemy.orm import Session
 from app.db import get_session
 from app.ledger.api import router as ledger_router
 from app.models import Counter
+from app.payments.api import router as payments_router
 
 app = FastAPI(title="Engineering Beyond Assumptions", version="0.1.0")
 app.include_router(ledger_router)
+app.include_router(payments_router)
 SessionDep = Annotated[Session, Depends(get_session)]
 
 

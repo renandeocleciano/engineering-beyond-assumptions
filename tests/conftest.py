@@ -9,7 +9,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.db import engine
-from app.laboratory import require_laboratory_database_url, truncate_financial_tables
+from app.laboratory import (
+    require_laboratory_database_url,
+    truncate_financial_tables,
+    truncate_payment_tables,
+)
 from app.ledger.faults import clear_faults
 from app.main import app
 
@@ -21,9 +25,11 @@ def laboratory_database() -> Iterator[None]:
     require_laboratory_database_url()
     clear_faults()
     truncate_financial_tables(engine)
+    truncate_payment_tables(engine)
     yield
     clear_faults()
     truncate_financial_tables(engine)
+    truncate_payment_tables(engine)
 
 
 @pytest.fixture

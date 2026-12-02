@@ -1,0 +1,125 @@
+{
+  "api_log": "experiments/experiment_005/results/matrix/logs/api-lookup_before_retry-r1-f98b0f01-p8010.log",
+  "api_pid": 34977,
+  "audit": {
+    "attempt_count": 1,
+    "duplicate_external_charges": 0,
+    "events": [
+      {
+        "created_at": "2026-12-02T02:54:08.646098+00:00",
+        "detail": null,
+        "event_type": "intent_created"
+      },
+      {
+        "created_at": "2026-12-02T02:54:08.651719+00:00",
+        "detail": "worker-93961eea",
+        "event_type": "claimed_for_submission"
+      },
+      {
+        "created_at": "2026-12-02T02:54:08.818137+00:00",
+        "detail": "timeout",
+        "event_type": "provider_unknown"
+      },
+      {
+        "created_at": "2026-12-02T02:54:08.841847+00:00",
+        "detail": "229f0e51-937f-48a8-a319-03b985611a36",
+        "event_type": "provider_success"
+      }
+    ],
+    "idempotency_key": "e5-lookup_before_retry-r1-f98b0f01",
+    "merchant_reference": "pay-216c968e-8bef-4758-a6e7-be3db607b458",
+    "observed_charges": [
+      {
+        "amount_minor": 1000,
+        "currency": "USD",
+        "provider_charge_id": "229f0e51-937f-48a8-a319-03b985611a36",
+        "provider_status": "succeeded",
+        "source": "lookup"
+      }
+    ],
+    "payment_operation_id": "f2aa75bb-2342-48ac-8a22-309787852e7a",
+    "provider_charge_id": "229f0e51-937f-48a8-a319-03b985611a36",
+    "status": "SUCCEEDED"
+  },
+  "client_retries": 0,
+  "description": "Lost response then status lookup recovers without new charge.",
+  "duplicate_external_charges": 0,
+  "elapsed_s": 0.5568258762359619,
+  "experiment": "005",
+  "fault_mode": "lose_response",
+  "final_local_status": "SUCCEEDED",
+  "financial_invariant_violations": [],
+  "git_sha": "6e9b29cb8693bc1d93a5d21f4256b70a3b67c984",
+  "http_status": 201,
+  "initial_status": "SUCCEEDED",
+  "local_confirmed_payments": 1,
+  "local_snapshot": {
+    "by_status": {
+      "SUCCEEDED": 1
+    },
+    "failed_payments": 0,
+    "local_confirmed_payments": 1,
+    "local_payment_operations": 1,
+    "logical_payment_intentions": 1,
+    "manual_review": 0,
+    "observed_charge_rows": 1,
+    "payments": [
+      {
+        "attempt_count": 1,
+        "id": "f2aa75bb-2342-48ac-8a22-309787852e7a",
+        "idempotency_key": "e5-lookup_before_retry-r1-f98b0f01",
+        "merchant_reference": "pay-216c968e-8bef-4758-a6e7-be3db607b458",
+        "provider_charge_id": "229f0e51-937f-48a8-a319-03b985611a36",
+        "reconciliation_attempts": 0,
+        "recovery_strategy": "lookup_then_retry",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "unknown_outcomes": 0
+  },
+  "logical_payment_intentions": 1,
+  "manual_review": 0,
+  "merchant_reference": "pay-216c968e-8bef-4758-a6e7-be3db607b458",
+  "payment_id": "f2aa75bb-2342-48ac-8a22-309787852e7a",
+  "postgres_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "provider_charge_requests": 1,
+  "provider_committed_charges": 1,
+  "provider_enforce_idempotency": false,
+  "provider_log": "experiments/experiment_005/results/matrix/logs/provider-lookup_before_retry-r1-f98b0f01-p8011.log",
+  "provider_pid": 34970,
+  "provider_snapshot": {
+    "charges": [
+      {
+        "amount_minor": 1000,
+        "created_at": "2026-12-02T02:54:08.676304+00:00",
+        "currency": "USD",
+        "fault_mode": "lose_response",
+        "id": "229f0e51-937f-48a8-a319-03b985611a36",
+        "merchant_reference": "pay-216c968e-8bef-4758-a6e7-be3db607b458",
+        "status": "succeeded",
+        "visible_at": "2026-12-02T02:54:08.665906+00:00"
+      }
+    ],
+    "provider_committed_charges": 1
+  },
+  "provider_visibility_delay_ms": 0.0,
+  "reconciliation_attempts": 0,
+  "reconciliation_latency_ms": {
+    "count": 0,
+    "mean_ms": null,
+    "note": "insufficient_sample",
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null
+  },
+  "recorded_at": "2026-12-02T02:54:08.885035+00:00",
+  "repetition": 1,
+  "run_id": "lookup_before_retry-r1-f98b0f01",
+  "scenario": "lookup_before_retry",
+  "status_lookups": 0,
+  "strategy": "lookup_then_retry",
+  "submit_latency_ms": 215.25066695176065,
+  "unknown_outcomes": 0,
+  "unresolved_payments": 0,
+  "working_tree_dirty": true
+}

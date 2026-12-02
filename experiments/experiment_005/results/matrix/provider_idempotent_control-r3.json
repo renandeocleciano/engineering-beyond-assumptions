@@ -1,0 +1,138 @@
+{
+  "api_log": "experiments/experiment_005/results/matrix/logs/api-provider_idempotent_control-r3-65981662-p8010.log",
+  "api_pid": 35276,
+  "audit": {
+    "attempt_count": 1,
+    "duplicate_external_charges": 0,
+    "events": [
+      {
+        "created_at": "2026-12-02T02:54:24.452279+00:00",
+        "detail": null,
+        "event_type": "intent_created"
+      },
+      {
+        "created_at": "2026-12-02T02:54:24.457772+00:00",
+        "detail": "worker-183310e0",
+        "event_type": "claimed_for_submission"
+      },
+      {
+        "created_at": "2026-12-02T02:54:24.624688+00:00",
+        "detail": "timeout",
+        "event_type": "provider_unknown"
+      },
+      {
+        "created_at": "2026-12-02T02:54:24.635565+00:00",
+        "detail": "recon-5c8916bb",
+        "event_type": "reconcile_claimed"
+      },
+      {
+        "created_at": "2026-12-02T02:54:24.655694+00:00",
+        "detail": "1d0c3e3c-9e35-4efa-9805-4ff9d9e53ef5",
+        "event_type": "provider_success"
+      }
+    ],
+    "idempotency_key": "e5-provider_idempotent_control-r3-65981662",
+    "merchant_reference": "pay-55571cbe-57bd-4ea1-a967-4e15c48541b7",
+    "observed_charges": [
+      {
+        "amount_minor": 1000,
+        "currency": "USD",
+        "provider_charge_id": "1d0c3e3c-9e35-4efa-9805-4ff9d9e53ef5",
+        "provider_status": "succeeded",
+        "source": "reconciliation"
+      }
+    ],
+    "payment_operation_id": "b54058f7-6d0f-4b0a-a979-5098da951948",
+    "provider_charge_id": "1d0c3e3c-9e35-4efa-9805-4ff9d9e53ef5",
+    "status": "SUCCEEDED"
+  },
+  "client_retries": 0,
+  "description": "Provider-enforced idempotency prevents duplicate on retry path.",
+  "duplicate_external_charges": 0,
+  "elapsed_s": 0.5572481155395508,
+  "experiment": "005",
+  "fault_mode": "lose_response",
+  "final_local_status": "SUCCEEDED",
+  "final_reconcile": {
+    "action": "resolved_success",
+    "duplicate_external_charges": 0,
+    "observed_charges": 1,
+    "payment_id": "b54058f7-6d0f-4b0a-a979-5098da951948",
+    "status": "SUCCEEDED",
+    "status_lookups": 1
+  },
+  "financial_invariant_violations": [],
+  "git_sha": "6e9b29cb8693bc1d93a5d21f4256b70a3b67c984",
+  "http_status": 201,
+  "initial_status": "UNKNOWN",
+  "local_confirmed_payments": 1,
+  "local_snapshot": {
+    "by_status": {
+      "SUCCEEDED": 1
+    },
+    "failed_payments": 0,
+    "local_confirmed_payments": 1,
+    "local_payment_operations": 1,
+    "logical_payment_intentions": 1,
+    "manual_review": 0,
+    "observed_charge_rows": 1,
+    "payments": [
+      {
+        "attempt_count": 1,
+        "id": "b54058f7-6d0f-4b0a-a979-5098da951948",
+        "idempotency_key": "e5-provider_idempotent_control-r3-65981662",
+        "merchant_reference": "pay-55571cbe-57bd-4ea1-a967-4e15c48541b7",
+        "provider_charge_id": "1d0c3e3c-9e35-4efa-9805-4ff9d9e53ef5",
+        "reconciliation_attempts": 1,
+        "recovery_strategy": "provider_idempotent",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "unknown_outcomes": 0
+  },
+  "logical_payment_intentions": 1,
+  "manual_review": 0,
+  "merchant_reference": "pay-55571cbe-57bd-4ea1-a967-4e15c48541b7",
+  "payment_id": "b54058f7-6d0f-4b0a-a979-5098da951948",
+  "postgres_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "provider_charge_requests": 1,
+  "provider_committed_charges": 1,
+  "provider_enforce_idempotency": true,
+  "provider_log": "experiments/experiment_005/results/matrix/logs/provider-provider_idempotent_control-r3-65981662-p8011.log",
+  "provider_pid": 35273,
+  "provider_snapshot": {
+    "charges": [
+      {
+        "amount_minor": 1000,
+        "created_at": "2026-12-02T02:54:24.483967+00:00",
+        "currency": "USD",
+        "fault_mode": "lose_response",
+        "id": "1d0c3e3c-9e35-4efa-9805-4ff9d9e53ef5",
+        "merchant_reference": "pay-55571cbe-57bd-4ea1-a967-4e15c48541b7",
+        "status": "succeeded",
+        "visible_at": "2026-12-02T02:54:24.483583+00:00"
+      }
+    ],
+    "provider_committed_charges": 1
+  },
+  "provider_visibility_delay_ms": 0.0,
+  "reconciliation_attempts": 1,
+  "reconciliation_latency_ms": {
+    "count": 1,
+    "mean_ms": 26.49683295749128,
+    "note": "p99_unstable_small_sample",
+    "p50_ms": 26.49683295749128,
+    "p95_ms": 26.49683295749128,
+    "p99_ms": 26.49683295749128
+  },
+  "recorded_at": "2026-12-02T02:54:24.699213+00:00",
+  "repetition": 3,
+  "run_id": "provider_idempotent_control-r3-65981662",
+  "scenario": "provider_idempotent_control",
+  "status_lookups": 1,
+  "strategy": "provider_idempotent",
+  "submit_latency_ms": 195.38150005973876,
+  "unknown_outcomes": 0,
+  "unresolved_payments": 0,
+  "working_tree_dirty": true
+}

@@ -1,0 +1,125 @@
+{
+  "api_pid": 49560,
+  "database_isolation": {
+    "api_db": "experiments",
+    "provider_db": "experiments_provider"
+  },
+  "duplicate_external_charges": 1,
+  "evidence_schema_version": 2,
+  "experiment": "005",
+  "external_discrepancy_status": "open",
+  "final_local_payment_status": "SUCCEEDED",
+  "financial_invariant_violations": [
+    "duplicate_external_charges=1 (intentions=1, provider_charges=2)"
+  ],
+  "git_sha": "6e9b29cb8693bc1d93a5d21f4256b70a3b67c984",
+  "http_submission_count": 2,
+  "idempotency_replay_count": 0,
+  "known_limitations": [
+    "Ordinary lookup only; delayed visibility can postpone detection.",
+    "No automatic refund/reversal.",
+    "PaymentOperation is not Exp002 ledger settlement."
+  ],
+  "local_snapshot": {
+    "by_status": {
+      "SUCCEEDED": 1
+    },
+    "failed_payments": 0,
+    "local_confirmed_payments": 1,
+    "local_payment_operations": 1,
+    "logical_payment_intentions": 1,
+    "manual_review": 0,
+    "observed_charge_rows": 2,
+    "payments": [
+      {
+        "attempt_count": 1,
+        "id": "3b5847bb-68ea-4fc3-b45c-5a04280cbc1d",
+        "idempotency_key": "e5-corr-disc-post_success_discrepancy-r1-58e56c94",
+        "merchant_reference": "pay-c9d8536f-acdd-4708-86f1-4370cac6dcde",
+        "provider_charge_id": "10b5d4a5-485d-4879-90be-fc8fb05e9f9f",
+        "reconciliation_attempts": 0,
+        "recovery_strategy": "conservative",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "unknown_outcomes": 0
+  },
+  "logical_payment_intentions": 1,
+  "metrics_v2": {
+    "by_purpose": {
+      "charge:normal_submission": 2,
+      "lookup:post_success_audit": 1
+    },
+    "client_request_retries": 0,
+    "laboratory_include_hidden_lookups": 0,
+    "metrics_schema_version": 2,
+    "provider_charge_submissions": 2,
+    "provider_status_lookups": 1,
+    "provider_timeouts": 0,
+    "records": [
+      {
+        "kind": "charge",
+        "laboratory_include_hidden": false,
+        "ok": true,
+        "purpose": "normal_submission",
+        "timed_out": false
+      },
+      {
+        "kind": "charge",
+        "laboratory_include_hidden": false,
+        "ok": true,
+        "purpose": "normal_submission",
+        "timed_out": false
+      },
+      {
+        "kind": "lookup",
+        "laboratory_include_hidden": false,
+        "ok": true,
+        "purpose": "post_success_audit",
+        "timed_out": false
+      }
+    ]
+  },
+  "postgres_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "provider_charge_count": 2,
+  "provider_pid": 49557,
+  "provider_snapshot": {
+    "charges": [
+      {
+        "amount_minor": 1000,
+        "created_at": "2026-12-02T03:13:48.749502+00:00",
+        "currency": "USD",
+        "fault_mode": "normal",
+        "id": "10b5d4a5-485d-4879-90be-fc8fb05e9f9f",
+        "merchant_reference": "pay-c9d8536f-acdd-4708-86f1-4370cac6dcde",
+        "status": "succeeded",
+        "visible_at": "2026-12-02T03:13:48.738791+00:00"
+      },
+      {
+        "amount_minor": 1000,
+        "created_at": "2026-12-02T03:13:48.764041+00:00",
+        "currency": "USD",
+        "fault_mode": "normal",
+        "id": "2458f6e1-7dcb-4ece-9a03-390c59b324e0",
+        "merchant_reference": "pay-c9d8536f-acdd-4708-86f1-4370cac6dcde",
+        "status": "succeeded",
+        "visible_at": "2026-12-02T03:13:48.763526+00:00"
+      }
+    ],
+    "provider_committed_charges": 2
+  },
+  "reconciliation_outcome": "discrepancy_open",
+  "recorded_at": "2026-12-02T03:13:48.824922+00:00",
+  "recovery_actions": [
+    "success",
+    "late_external_charge",
+    "post_success_audit"
+  ],
+  "repetition": 1,
+  "run_id": "post_success_discrepancy-r1-58e56c94",
+  "scenario": "post_success_late_external_duplicate",
+  "status_lookup_count": 1,
+  "strategy": "conservative",
+  "timeout_count": 0,
+  "working_tree_dirty": true
+}

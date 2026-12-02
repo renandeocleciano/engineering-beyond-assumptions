@@ -14,15 +14,31 @@ services:
       retries: 30
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-provider-db.sql:/docker-entrypoint-initdb.d/02-provider-db.sql:ro
   app:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments
+      PROVIDER_DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments_provider
+      PROVIDER_BASE_URL: http://provider:8001
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
+      provider:
+        condition: service_started
     command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+  provider:
+    build: .
+    environment:
+      PROVIDER_DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments_provider
+      PROVIDER_LAB: "true"
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python -m provider.bootstrap && uvicorn provider.main:app --host 0.0.0.0 --port 8001"
 volumes:
   postgres_data:

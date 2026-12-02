@@ -9,10 +9,10 @@ from __future__ import annotations
 import os
 from urllib.parse import urlparse
 
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-_ALLOWED_DB_NAMES = frozenset({"experiments"})
+_ALLOWED_DB_NAMES = frozenset({"experiments", "experiments_provider"})
 _ALLOWED_HOSTS = frozenset({"localhost", "127.0.0.1", "db", "::1"})
 
 _FINANCIAL_TABLES = (
@@ -21,6 +21,12 @@ _FINANCIAL_TABLES = (
     "fundings",
     "transfers",
     "accounts",
+)
+
+_PAYMENT_TABLES = (
+    "payment_events",
+    "payment_observed_charges",
+    "payment_operations",
 )
 
 
@@ -51,3 +57,46 @@ def truncate_financial_tables(engine: Engine) -> None:
             conn.execute(text("TRUNCATE ledger_entries, fundings, transfers, accounts"))
         else:
             conn.execute(text(f"TRUNCATE {tables}"))
+
+
+def truncate_payment_tables(engine: Engine) -> None:
+    """Reset Experiment 005 payment tables on the Transaction API database."""
+    require_laboratory_database_url()
+    with engine.begin() as conn:
+        exists = conn.scalar(text("SELECT to_regclass('public.payment_operations')"))
+        if exists is None:
+            return
+        tables = ["payment_events", "payment_observed_charges"]
+        for name in (
+            "payment_external_discrepancies",
+            "payment_submission_attempts",
+        ):
+            if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
+                tables.append(name)
+        tables.append("payment_operations")
+        conn.execute(
+            text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE")
+        )
+
+
+def truncate_provider_tables(*, provider_database_url: str | None = None) -> None:
+    """Reset provider simulator charges. Requires laboratory provider DB URL."""
+    from provider.settings import ProviderSettings
+
+    raw = provider_database_url or ProviderSettings().provider_database_url
+    require_laboratory_database_url(raw)
+    engine = create_engine(raw)
+    try:
+        with engine.begin() as conn:
+            exists = conn.scalar(text("SELECT to_regclass('public.provider_charges')"))
+            if exists is None:
+                return
+            conn.execute(text("TRUNCATE provider_charges RESTART IDENTITY CASCADE"))
+    finally:
+        engine.dispose()
+
+
+def reset_experiment_005_state(engine: Engine) -> None:
+    """Truncate local payment + provider tables for an isolated Exp005 cell."""
+    truncate_payment_tables(engine)
+    truncate_provider_tables()

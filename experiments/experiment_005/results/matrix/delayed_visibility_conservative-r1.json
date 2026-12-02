@@ -1,0 +1,138 @@
+{
+  "api_log": "experiments/experiment_005/results/matrix/logs/api-delayed_visibility_conservative-r1-38276283-p8010.log",
+  "api_pid": 35126,
+  "audit": {
+    "attempt_count": 1,
+    "duplicate_external_charges": 0,
+    "events": [
+      {
+        "created_at": "2026-12-02T02:54:16.584307+00:00",
+        "detail": null,
+        "event_type": "intent_created"
+      },
+      {
+        "created_at": "2026-12-02T02:54:16.591118+00:00",
+        "detail": "worker-c01b1626",
+        "event_type": "claimed_for_submission"
+      },
+      {
+        "created_at": "2026-12-02T02:54:16.759539+00:00",
+        "detail": "timeout",
+        "event_type": "provider_unknown"
+      },
+      {
+        "created_at": "2026-12-02T02:54:17.232856+00:00",
+        "detail": "recon-b48a621d",
+        "event_type": "reconcile_claimed"
+      },
+      {
+        "created_at": "2026-12-02T02:54:17.257045+00:00",
+        "detail": "1414d484-2c48-4ff4-af9a-2b933c240f5f",
+        "event_type": "provider_success"
+      }
+    ],
+    "idempotency_key": "e5-delayed_visibility_conservative-r1-38276283",
+    "merchant_reference": "pay-199a4fc2-69cb-4367-aa2d-12f474e36f84",
+    "observed_charges": [
+      {
+        "amount_minor": 1000,
+        "currency": "USD",
+        "provider_charge_id": "1414d484-2c48-4ff4-af9a-2b933c240f5f",
+        "provider_status": "succeeded",
+        "source": "reconciliation"
+      }
+    ],
+    "payment_operation_id": "3026631b-14a2-447a-b1c3-dc63fe7a4ab8",
+    "provider_charge_id": "1414d484-2c48-4ff4-af9a-2b933c240f5f",
+    "status": "SUCCEEDED"
+  },
+  "client_retries": 0,
+  "description": "Keep UNKNOWN until visibility; reconcile without duplicate.",
+  "duplicate_external_charges": 0,
+  "elapsed_s": 1.0424199104309082,
+  "experiment": "005",
+  "fault_mode": "lose_response_delayed_visibility",
+  "final_local_status": "SUCCEEDED",
+  "final_reconcile": {
+    "action": "resolved_success",
+    "duplicate_external_charges": 0,
+    "observed_charges": 1,
+    "payment_id": "3026631b-14a2-447a-b1c3-dc63fe7a4ab8",
+    "status": "SUCCEEDED",
+    "status_lookups": 1
+  },
+  "financial_invariant_violations": [],
+  "git_sha": "6e9b29cb8693bc1d93a5d21f4256b70a3b67c984",
+  "http_status": 201,
+  "initial_status": "UNKNOWN",
+  "local_confirmed_payments": 1,
+  "local_snapshot": {
+    "by_status": {
+      "SUCCEEDED": 1
+    },
+    "failed_payments": 0,
+    "local_confirmed_payments": 1,
+    "local_payment_operations": 1,
+    "logical_payment_intentions": 1,
+    "manual_review": 0,
+    "observed_charge_rows": 1,
+    "payments": [
+      {
+        "attempt_count": 1,
+        "id": "3026631b-14a2-447a-b1c3-dc63fe7a4ab8",
+        "idempotency_key": "e5-delayed_visibility_conservative-r1-38276283",
+        "merchant_reference": "pay-199a4fc2-69cb-4367-aa2d-12f474e36f84",
+        "provider_charge_id": "1414d484-2c48-4ff4-af9a-2b933c240f5f",
+        "reconciliation_attempts": 1,
+        "recovery_strategy": "conservative",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "unknown_outcomes": 0
+  },
+  "logical_payment_intentions": 1,
+  "manual_review": 0,
+  "merchant_reference": "pay-199a4fc2-69cb-4367-aa2d-12f474e36f84",
+  "payment_id": "3026631b-14a2-447a-b1c3-dc63fe7a4ab8",
+  "postgres_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "provider_charge_requests": 1,
+  "provider_committed_charges": 1,
+  "provider_enforce_idempotency": false,
+  "provider_log": "experiments/experiment_005/results/matrix/logs/provider-delayed_visibility_conservative-r1-38276283-p8011.log",
+  "provider_pid": 35123,
+  "provider_snapshot": {
+    "charges": [
+      {
+        "amount_minor": 1000,
+        "created_at": "2026-12-02T02:54:16.617187+00:00",
+        "currency": "USD",
+        "fault_mode": "lose_response_delayed_visibility",
+        "id": "1414d484-2c48-4ff4-af9a-2b933c240f5f",
+        "merchant_reference": "pay-199a4fc2-69cb-4367-aa2d-12f474e36f84",
+        "status": "succeeded",
+        "visible_at": "2026-12-02T02:54:17.006595+00:00"
+      }
+    ],
+    "provider_committed_charges": 1
+  },
+  "provider_visibility_delay_ms": 400.0,
+  "reconciliation_attempts": 1,
+  "reconciliation_latency_ms": {
+    "count": 1,
+    "mean_ms": 39.3372920807451,
+    "note": "p99_unstable_small_sample",
+    "p50_ms": 39.3372920807451,
+    "p95_ms": 39.3372920807451,
+    "p99_ms": 39.3372920807451
+  },
+  "recorded_at": "2026-12-02T02:54:17.309575+00:00",
+  "repetition": 1,
+  "run_id": "delayed_visibility_conservative-r1-38276283",
+  "scenario": "delayed_visibility_conservative",
+  "status_lookups": 1,
+  "strategy": "conservative",
+  "submit_latency_ms": 202.20537506975234,
+  "unknown_outcomes": 0,
+  "unresolved_payments": 0,
+  "working_tree_dirty": true
+}
