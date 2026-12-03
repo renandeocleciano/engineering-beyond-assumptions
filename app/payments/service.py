@@ -24,6 +24,10 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.db import SessionLocal
+from app.outbox.direct import publish_from_snapshot
+from app.outbox.events import stable_payment_succeeded_event_id
+from app.outbox.faults import maybe_lab_crash
+from app.outbox.service import enqueue_payment_succeeded
 from app.payments.fingerprint import (
     PAYMENT_SCOPE,
     new_merchant_reference,
@@ -226,16 +230,23 @@ def apply_provider_success(
         provider_status=provider_status,
         source="charge_response",
     )
+    transitioned = False
     if payment.status == PaymentStatus.SUBMITTING.value:
         _transition(payment, PaymentStatus.SUCCEEDED)
+        transitioned = True
     elif payment.status in {PaymentStatus.UNKNOWN.value, PaymentStatus.RECONCILING.value}:
         _transition(payment, PaymentStatus.SUCCEEDED)
+        transitioned = True
     payment.provider_charge_id = charge_id
     payment.provider_status = provider_status
     payment.claim_owner = None
     payment.claim_expires_at = None
     payment.last_error = None
     _record_event(session, payment.id, "provider_success", str(charge_id))
+    # Atomic outbox insert in the same transaction (default). Direct mode skips.
+    settings = Settings()
+    if transitioned and settings.payment_publication_mode != "direct":
+        enqueue_payment_succeeded(session, payment)
 
 
 def apply_provider_unknown(session: Session, payment: PaymentOperation, *, error: str) -> None:
@@ -362,12 +373,47 @@ def execute_payment(
     if result.ok and result.charge_id is not None:
         if crash_after == "AFTER_PROVIDER_COMMIT_BEFORE_LOCAL_RESULT":
             raise RuntimeError("lab crash AFTER_PROVIDER_COMMIT_BEFORE_LOCAL_RESULT")
+        settings = Settings()
         with SessionLocal() as session:
             row = session.get(PaymentOperation, payment_id)
             assert row is not None
             apply_provider_success(session, row, charge_id=result.charge_id)
             complete_attempt(session, attempt_id, provider_charge_id=result.charge_id)
             session.commit()
+            session.refresh(row)
+            payment_snap = {
+                "id": str(row.id),
+                "merchant_reference": row.merchant_reference,
+                "amount_minor": row.amount_minor,
+                "currency": row.currency,
+                "version": row.version,
+                "status": row.status,
+            }
+            event_id = str(stable_payment_succeeded_event_id(row.id))
+        # Crash barriers after durable payment (+ outbox when mode=outbox) commit.
+        if (
+            settings.experiment_006_lab
+            and settings.experiment_006_crash_after == "AFTER_OUTBOX_COMMIT"
+        ):
+            maybe_lab_crash("AFTER_OUTBOX_COMMIT", event_id=event_id)
+        if crash_after == "AFTER_OUTBOX_COMMIT":
+            raise RuntimeError("lab crash AFTER_OUTBOX_COMMIT")
+        if settings.payment_publication_mode == "direct":
+            if crash_after == "AFTER_PAYMENT_COMMIT_BEFORE_DIRECT_PUBLISH":
+                raise RuntimeError("lab crash AFTER_PAYMENT_COMMIT_BEFORE_DIRECT_PUBLISH")
+            if (
+                settings.experiment_006_lab
+                and settings.experiment_006_crash_after
+                == "AFTER_PAYMENT_COMMIT_BEFORE_DIRECT_PUBLISH"
+            ):
+                maybe_lab_crash(
+                    "AFTER_PAYMENT_COMMIT_BEFORE_DIRECT_PUBLISH",
+                    event_id=event_id,
+                )
+            publish_from_snapshot(payment_snap, hard_exit=True)
+        with SessionLocal() as session:
+            row = session.get(PaymentOperation, payment_id)
+            assert row is not None
             session.refresh(row)
             snap = call_metrics.snapshot()
             return PaymentOutcome(

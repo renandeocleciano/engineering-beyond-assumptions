@@ -1,0 +1,155 @@
+{
+  "experiment": "006",
+  "failed": 0,
+  "passed": 27,
+  "recorded_at": "2026-12-03T19:02:54.982280+00:00",
+  "repetitions": 3,
+  "results": [
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "A"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "A"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "A"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "B"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "B"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "B"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "C"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "C"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "C"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "D"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "D"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "D"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "E"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "E"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "E"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "F"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "F"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "F"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "G"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "G"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "G"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "H"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "H"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "H"
+    },
+    {
+      "ok": true,
+      "repetition": 1,
+      "scenario": "I"
+    },
+    {
+      "ok": true,
+      "repetition": 2,
+      "scenario": "I"
+    },
+    {
+      "ok": true,
+      "repetition": 3,
+      "scenario": "I"
+    }
+  ],
+  "scenarios": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ]
+}

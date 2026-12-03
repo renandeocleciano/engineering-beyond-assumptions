@@ -1,0 +1,38 @@
+2026-12-03 16:00:12,386 ERROR Task was destroyed but it is pending!
+task: <Task pending name='Task-48' coro=<Connection._on_reader_done.<locals>.close_writer_task() running at /Users/renandeocleciano/Projetos/engineering-beyond-assumptions/.venv/lib/python3.13/site-packages/aiormq/connection.py:642> wait_for=<Future finished result=None>>
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/consumer/main.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/consumer/main.py", line 151, in main
+    asyncio.run(run_consumer())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/consumer/main.py", line 145, in run_consumer
+    await _on_message(message, settings=settings)
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/consumer/main.py", line 118, in _on_message
+    await _dead_letter(
+    ...<3 lines>...
+    )
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/consumer/main.py", line 41, in _dead_letter
+    dlx = await channel.declare_exchange(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Channel' object has no attribute 'declare_exchange'
+2026-12-03 16:00:12,404 ERROR Task was destroyed but it is pending!
+task: <Task pending name='Task-60' coro=<OneShotCallback.__task_inner() running at /Users/renandeocleciano/Projetos/engineering-beyond-assumptions/.venv/lib/python3.13/site-packages/aio_pika/tools.py:322>>
+Exception ignored in: <coroutine object OneShotCallback.__task_inner at 0x10d31d690>
+Traceback (most recent call last):
+  File "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/.venv/lib/python3.13/site-packages/aio_pika/tools.py", line 336, in __task_inner
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 833, in call_soon
+  File "/opt/homebrew/Cellar/python@3.13/3.13.11/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 556, in _check_closed
+RuntimeError: Event loop is closed

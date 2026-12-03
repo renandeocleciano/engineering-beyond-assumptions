@@ -12,7 +12,9 @@ from urllib.parse import urlparse
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
-_ALLOWED_DB_NAMES = frozenset({"experiments", "experiments_provider"})
+_ALLOWED_DB_NAMES = frozenset(
+    {"experiments", "experiments_provider", "experiments_consumer"}
+)
 _ALLOWED_HOSTS = frozenset({"localhost", "127.0.0.1", "db", "::1"})
 
 _FINANCIAL_TABLES = (
@@ -60,23 +62,27 @@ def truncate_financial_tables(engine: Engine) -> None:
 
 
 def truncate_payment_tables(engine: Engine) -> None:
-    """Reset Experiment 005 payment tables on the Transaction API database."""
+    """Reset Experiment 005/006 payment + outbox tables on the Transaction API database."""
     require_laboratory_database_url()
     with engine.begin() as conn:
         exists = conn.scalar(text("SELECT to_regclass('public.payment_operations')"))
         if exists is None:
             return
-        tables = ["payment_events", "payment_observed_charges"]
+        tables: list[str] = []
         for name in (
+            "outbox_publish_attempts",
+            "outbox_events",
+            "payment_events",
+            "payment_observed_charges",
             "payment_external_discrepancies",
             "payment_submission_attempts",
+            "payment_operations",
         ):
             if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
                 tables.append(name)
-        tables.append("payment_operations")
-        conn.execute(
-            text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE")
-        )
+        if not tables:
+            return
+        conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
 
 
 def truncate_provider_tables(*, provider_database_url: str | None = None) -> None:
@@ -96,7 +102,39 @@ def truncate_provider_tables(*, provider_database_url: str | None = None) -> Non
         engine.dispose()
 
 
+def truncate_consumer_tables(*, consumer_database_url: str | None = None) -> None:
+    """Reset consumer projection tables. Requires laboratory consumer DB URL."""
+    from app.config import Settings
+
+    raw = consumer_database_url or Settings().consumer_database_url
+    require_laboratory_database_url(raw)
+    engine = create_engine(raw)
+    try:
+        with engine.begin() as conn:
+            tables: list[str] = []
+            for name in (
+                "consumer_delivery_metrics",
+                "financial_projections",
+                "processed_events",
+                "currency_totals",
+            ):
+                if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
+                    tables.append(name)
+            if not tables:
+                return
+            conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
+    finally:
+        engine.dispose()
+
+
 def reset_experiment_005_state(engine: Engine) -> None:
     """Truncate local payment + provider tables for an isolated Exp005 cell."""
     truncate_payment_tables(engine)
     truncate_provider_tables()
+
+
+def reset_experiment_006_state(engine: Engine) -> None:
+    """Truncate payments, outbox, provider, and consumer for an Exp006 cell."""
+    truncate_payment_tables(engine)
+    truncate_provider_tables()
+    truncate_consumer_tables()

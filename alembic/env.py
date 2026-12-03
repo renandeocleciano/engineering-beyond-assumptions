@@ -11,6 +11,14 @@ from app.ledger.models import (  # noqa: F401
     Transfer,
 )
 from app.models import Counter  # noqa: F401
+from app.outbox.models import OutboxEvent, OutboxPublishAttempt  # noqa: F401
+from app.payments.models import (  # noqa: F401
+    PaymentEvent,
+    PaymentExternalDiscrepancy,
+    PaymentObservedCharge,
+    PaymentOperation,
+    PaymentSubmissionAttempt,
+)
 
 config = context.config
 config.set_main_option("sqlalchemy.url", Settings().database_url.replace("%", "%%"))

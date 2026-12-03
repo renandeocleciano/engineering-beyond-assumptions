@@ -28,3 +28,20 @@ class Settings(BaseSettings):
     payment_reconcile_max_attempts: int = 5
     # Default recovery when the client omits recovery_strategy.
     payment_default_recovery_strategy: str = "conservative"
+
+    # Experiment 006 — transactional outbox + RabbitMQ.
+    experiment_006_lab: bool = False
+    # outbox | direct (direct is laboratory-only dual-write after commit)
+    payment_publication_mode: str = "outbox"
+    rabbitmq_url: str = "amqp://guest:guest@127.0.0.1:5672/"
+    consumer_database_url: str = (
+        "postgresql+psycopg://experiments:experiments@localhost:5434/experiments_consumer"
+    )
+    outbox_relay_batch_size: int = 10
+    outbox_claim_lease_ms: float = 5_000.0
+    outbox_publish_max_attempts: int = 8
+    rabbitmq_prefetch: int = 10
+    # empty | AFTER_PAYMENT_COMMIT_BEFORE_DIRECT_PUBLISH | AFTER_OUTBOX_COMMIT | ...
+    experiment_006_crash_after: str = ""
+    experiment_006_crash_event_id: str = ""
+    experiment_006_run_id: str = ""

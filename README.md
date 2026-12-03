@@ -25,6 +25,7 @@ The goal is not to demonstrate that one technology is universally better than an
 | **003 — Idempotency under concurrency** | What happens when a transfer commits but the client times out or retries? | Recorded | [Protocol and results](experiments/experiment_003/README.md) |
 | **004 — Retries and overload** | Can retries amplify outages, and can admission control preserve tail latency? | Remediated + corrected matrix | [Protocol and results](experiments/experiment_004/README.md) |
 | **005 — Provider uncertainty** | What happens when a provider charge succeeds but the response is lost? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_005/README.md) |
+| **006 — Transactional outbox** | Can a committed payment lose its event, and can outbox + consumer dedupe close the gaps? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_006/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -83,6 +84,18 @@ during delayed visibility as safe-to-retry duplicated charges. Protocol:
 [0006](docs/adr/0006-external-provider-uncertainty-and-reconciliation.md).
 Audit: [technical evidence report](docs/experiment-005-technical-evidence-report.md).
 
+### Experiment 006: transactional outbox and at-least-once delivery
+
+Experiment 006 is **recorded** (READY WITH QUALIFICATIONS). Payment `SUCCEEDED`
+transitions insert an outbox row in the same PostgreSQL transaction. An independent
+relay publishes to RabbitMQ with confirms; consumers apply a reporting projection
+with atomic dedupe. Direct-publish dual-write loses events after commit; outbox
+survives crashes; relay confirm-before-mark recovery can republish; safe consumers
+keep one effect under redelivery. Protocol:
+[Experiment 006](experiments/experiment_006/README.md). ADR:
+[0007](docs/adr/0007-transactional-outbox-at-least-once-delivery.md).
+Audit: [technical evidence report](docs/experiment-006-technical-evidence-report.md).
+
 ## Architecture at a glance
 
 ```text
@@ -91,20 +104,20 @@ Client / test runner
         v
     FastAPI Transaction API
         |
-        +-- PostgreSQL (counters, accounts, ledger, payments)
+        +-- PostgreSQL (counters, accounts, ledger, payments, outbox)
         |
-        | HTTP
-        v
-    Provider simulator FastAPI
-        |
+        | HTTP                    Outbox Relay ──► RabbitMQ ──► Consumer
+        v                                                      |
+    Provider simulator FastAPI                                 v
+        |                                         PostgreSQL (experiments_consumer)
         v
     PostgreSQL (experiments_provider charges)
 
 Experiment runners exercise failure and recovery strategies
-and record local + provider evidence.
+and record local + broker + consumer evidence.
 ```
 
-This is intentionally a small starting architecture. Kafka, RabbitMQ, agents, and additional services will be introduced only when an experiment has a clear reason to need them.
+Kafka, agents, and additional services remain deferred until a later experiment needs them.
 
 ### Current technology
 

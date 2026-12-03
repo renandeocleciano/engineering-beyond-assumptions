@@ -14,17 +14,33 @@ services:
       retries: 30
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/postgres/init-provider-db.sql:/docker-entrypoint-initdb.d/02-provider-db.sql:ro
+      - ./docker/postgres/init-experiment-dbs.sql:/docker-entrypoint-initdb.d/02-experiment-dbs.sql:ro
+  rabbitmq:
+    image: rabbitmq:4.0-management
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
   app:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments
       PROVIDER_DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments_provider
+      CONSUMER_DATABASE_URL: postgresql+psycopg://experiments:experiments@db:5432/experiments_consumer
       PROVIDER_BASE_URL: http://provider:8001
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       db:
+        condition: service_healthy
+      rabbitmq:
         condition: service_healthy
       provider:
         condition: service_started
@@ -42,3 +58,4 @@ services:
     command: sh -c "python -m provider.bootstrap && uvicorn provider.main:app --host 0.0.0.0 --port 8001"
 volumes:
   postgres_data:
+  rabbitmq_data:
