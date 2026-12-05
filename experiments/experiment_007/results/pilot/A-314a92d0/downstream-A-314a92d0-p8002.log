@@ -1,0 +1,74 @@
+INFO:     Started server process [70300]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61971 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61972 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61973 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61974 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61977 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61978 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61979 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61980 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61981 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61982 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61983 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61984 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61985 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61986 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61987 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61988 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61989 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61990 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61991 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61992 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61993 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61994 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61995 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61996 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61997 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61998 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:61999 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62000 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62001 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62002 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62003 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62004 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62005 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62006 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62007 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62008 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62009 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62010 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62011 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62012 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62013 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62014 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62015 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62016 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62017 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62018 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62019 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62020 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62021 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62022 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62023 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62024 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62025 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62026 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62027 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62028 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62029 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62030 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62031 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62032 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62033 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62034 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62035 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:62036 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62037 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62038 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [70300]

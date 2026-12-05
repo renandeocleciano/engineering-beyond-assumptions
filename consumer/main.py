@@ -15,6 +15,7 @@ from aio_pika.abc import AbstractChannel, AbstractIncomingMessage
 from app.outbox.topology import DLQ_NAME, QUEUE_NAME
 from consumer.db import SessionLocal
 from consumer.models import ConsumerDeliveryMetric
+from consumer.pipeline import process_payment_succeeded
 from consumer.service import handle_delivery
 from consumer.settings import ConsumerSettings
 from experiments.experiment_006.topology import declare_topology
@@ -59,23 +60,36 @@ async def _on_message(
     if isinstance(raw, dict) and raw.get("event_id"):
         event_id = str(raw["event_id"])
 
+    outcome = "error"
+    result_event_id: UUID | None = None
     with SessionLocal() as session:
         try:
-            result = handle_delivery(
-                session,
-                raw,
-                owner=settings.consumer_owner,
-                mode=settings.consumer_mode,
-                hard_exit=True,
-            )
+            if settings.consumer_pipeline == "downstream":
+                pipe = process_payment_succeeded(
+                    session,
+                    raw,
+                    owner=settings.consumer_owner,
+                    traffic_class="fresh",
+                )
+                outcome = pipe.outcome
+                result_event_id = pipe.event_id
+            else:
+                handled = handle_delivery(
+                    session,
+                    raw,
+                    owner=settings.consumer_owner,
+                    mode=settings.consumer_mode,
+                    hard_exit=True,
+                )
+                outcome = handled.outcome
+                result_event_id = handled.event_id
             session.add(
                 ConsumerDeliveryMetric(
-                    event_id=result.event_id or _as_uuid(
-                        raw.get("event_id") if isinstance(raw, dict) else None
-                    ),
+                    event_id=result_event_id
+                    or _as_uuid(raw.get("event_id") if isinstance(raw, dict) else None),
                     delivery_tag=str(message.delivery_tag),
                     redelivered=bool(message.redelivered),
-                    outcome=result.outcome,
+                    outcome=outcome,
                 )
             )
             session.commit()
@@ -114,7 +128,7 @@ async def _on_message(
                 await message.reject(requeue=False)
             return
 
-        if result.outcome == "rejected":
+        if outcome == "rejected":
             # Invalid / unsupported events become unresolved DLQ work.
             await message.reject(requeue=False)
             return

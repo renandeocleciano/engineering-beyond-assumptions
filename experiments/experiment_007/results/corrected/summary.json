@@ -1,0 +1,138 @@
+{
+  "evidence_set": "corrected",
+  "experiment": "007",
+  "failed": 0,
+  "note": "Supplements historical results/matrix/; does not overwrite original A\u2013H cells.",
+  "passed": 15,
+  "recorded_at": "2026-12-05T23:44:24.897075+00:00",
+  "repetitions": 3,
+  "results": [
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 1,
+      "scenario": "G"
+    },
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 2,
+      "scenario": "G"
+    },
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 3,
+      "scenario": "G"
+    },
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 1,
+      "scenario": "H"
+    },
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 2,
+      "scenario": "H"
+    },
+    {
+      "amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "peak_concurrency": 4,
+      "repetition": 3,
+      "scenario": "H"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 1,
+      "scenario": "R"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 2,
+      "scenario": "R"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 3,
+      "scenario": "R"
+    },
+    {
+      "amplification": 3.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 1,
+      "scenario": "D"
+    },
+    {
+      "amplification": 3.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 2,
+      "scenario": "D"
+    },
+    {
+      "amplification": 3.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 1,
+      "repetition": 3,
+      "scenario": "D"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 2,
+      "repetition": 1,
+      "scenario": "U"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 2,
+      "repetition": 2,
+      "scenario": "U"
+    },
+    {
+      "amplification": 2.0,
+      "completed": 1,
+      "ok": true,
+      "peak_concurrency": 2,
+      "repetition": 3,
+      "scenario": "U"
+    }
+  ],
+  "scenarios": [
+    "G",
+    "H",
+    "R",
+    "D",
+    "U"
+  ]
+}

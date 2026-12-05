@@ -1,0 +1,29 @@
+INFO:     Started server process [79996]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50087 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50088 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50089 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50090 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50093 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50094 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:50095 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50096 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50097 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50098 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50099 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50100 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50101 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50102 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50103 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50104 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50105 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50106 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50107 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:50108 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50109 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [79996]

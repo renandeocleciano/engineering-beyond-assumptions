@@ -1,0 +1,253 @@
+{
+  "attempt_amplification": 1.75,
+  "dlq_count": 0,
+  "downstream_http_attempts": 28,
+  "duplicate_business_effects": 0,
+  "evidence": {
+    "attempt_amplification": 1.75,
+    "attempts_per_completion": 1.75,
+    "backlog_drain_ms": 462.522,
+    "backlog_remaining": 0,
+    "breaker_open_count": 0,
+    "breaker_rejections": 0,
+    "breaker_reopen_count": 0,
+    "broker_deliveries": null,
+    "broker_redeliveries": null,
+    "config_snapshot": {
+      "breaker_open_seconds": 0.5,
+      "coordinated": true,
+      "offered": 16,
+      "prefetch": 2,
+      "recovering_capacity": 1,
+      "sustained_threshold": 0.8,
+      "workers": 4
+    },
+    "coordinated": true,
+    "dlq_count": 0,
+    "downstream_503_count": 12,
+    "downstream_final": {
+      "accepted_requests": 16,
+      "active_requests": 0,
+      "capacity": 4,
+      "committed_effects": 16,
+      "conflict_responses": 0,
+      "duplicate_idempotent": 0,
+      "http_503": 12,
+      "latency_ms_p50": 4.032,
+      "latency_ms_p95": 16.99,
+      "latency_sample_count": 28,
+      "peak_concurrency": 4,
+      "permanent_failures": 0,
+      "phase": "healthy",
+      "rejected_requests": 12,
+      "timeouts_simulated": 0,
+      "total_http_requests": 28
+    },
+    "downstream_http_attempts": 28,
+    "downstream_outage": {
+      "accepted_requests": 0,
+      "active_requests": 0,
+      "capacity": 2,
+      "committed_effects": 0,
+      "conflict_responses": 0,
+      "duplicate_idempotent": 0,
+      "http_503": 12,
+      "latency_ms_p50": 2.041,
+      "latency_ms_p95": 19.295,
+      "latency_sample_count": 12,
+      "peak_concurrency": 4,
+      "permanent_failures": 0,
+      "phase": "unavailable",
+      "rejected_requests": 12,
+      "timeouts_simulated": 0,
+      "total_http_requests": 12
+    },
+    "downstream_recovering": {
+      "accepted_requests": 16,
+      "active_requests": 0,
+      "capacity": 1,
+      "committed_effects": 16,
+      "conflict_responses": 0,
+      "duplicate_idempotent": 0,
+      "http_503": 12,
+      "latency_ms_p50": 4.032,
+      "latency_ms_p95": 16.99,
+      "latency_sample_count": 28,
+      "peak_concurrency": 4,
+      "permanent_failures": 0,
+      "phase": "recovering",
+      "rejected_requests": 12,
+      "timeouts_simulated": 0,
+      "total_http_requests": 28
+    },
+    "drained": true,
+    "duplicate_business_effects": 0,
+    "evidence_folder": "corrected",
+    "first_completion_at": "2026-12-05T23:42:00.717472+00:00",
+    "first_effect_at": "2026-12-05T23:42:00.717472+00:00",
+    "git_sha": "7f48807cfe787ee6d3823589acf6e93b15c04aaf",
+    "logical_operations_completed": 16,
+    "logical_operations_offered": 16,
+    "logical_operations_unresolved": 0,
+    "maximum_downstream_concurrency": 4,
+    "peak_concurrency_ge_2": true,
+    "prepared_at": "2026-12-05T23:41:58.718407+00:00",
+    "reconciliation": {
+      "classes": {
+        "COMPLETED": 16
+      },
+      "details": [
+        {
+          "class": "COMPLETED",
+          "operation_id": "01cbaaf9-f281-5c13-b446-975c8040cb0d"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "e02e8ed0-5be0-52ae-92ca-7ecaee8cd287"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "c05e2f13-65d1-51c4-9d40-bcf8e2a69240"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "f30bd0a4-379b-54b2-963d-00c90ef56406"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "ba59d6a8-4caa-52de-94a9-7bb604cbb9a8"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "57a5a57c-f633-556b-9994-1b18467a1787"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "3627e081-230d-5426-aa50-6ce5e370db55"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "bfef650a-9507-586b-9453-f08d6a733349"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "93b41cb2-33ae-58d9-81ee-cb54a74d84fe"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "bd8c6f87-49d3-5d56-bf1a-e45b20762b78"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "53255232-6bbe-5c6c-a107-1dbff096c0b6"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "36de34b7-f3c5-5181-a7ae-4e681cc75abf"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "33260c7a-512e-5337-96ef-1a400a3fe53b"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "7e53bcd1-1b53-587a-8104-c872d8430fab"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "63147a7a-d7bd-5207-82b1-babb4ce432ee"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "3748526e-6447-5648-b639-0916e79a20e5"
+        }
+      ],
+      "downstream_effects": 16,
+      "downstream_http_attempts": 28,
+      "duplicate_business_effects": 0,
+      "operation_count": 16,
+      "processed_events": 16,
+      "projections": 16
+    },
+    "reconciliation_status": "ok",
+    "recovering_capacity": 1,
+    "recovery_duration_ms": 462.522,
+    "recovery_started_at": "2026-12-05T23:42:00.376298+00:00",
+    "replay_http_attempts": 0,
+    "retry_amplification": 0.0,
+    "retry_exhausted_count": 0,
+    "retry_http_attempts": 0,
+    "retry_scheduling_lag_ms": null,
+    "run_id": "H-932cce70",
+    "scheduled_during_outage": true,
+    "strategy": "breaker",
+    "supplements": "historical matrix G/H (in-process owners)",
+    "sustained_threshold": 0.8,
+    "time_to_first_completion_ms": 341.174,
+    "time_to_first_effect_ms": 341.174,
+    "time_to_sustained_completion_ms": 449.011,
+    "topology": {
+      "dlq": "payments.succeeded.dlq",
+      "dlx": "payments.events.dlx",
+      "durable": true,
+      "exchange": "payments.events",
+      "ha_claim": "single-node classic queue; not production-grade replicated durability",
+      "mandatory_publish": true,
+      "manual_acks": true,
+      "persistent_messages": true,
+      "publisher_confirms": true,
+      "queue": "payments.succeeded",
+      "queue_type": "classic",
+      "routing_key": "payment.succeeded"
+    },
+    "useful_completion_ratio": 1.0,
+    "worker_processes": [
+      {
+        "exit_code": null,
+        "log_path": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_007/results/corrected/H-932cce70/consumer007-mp-0-H-932cce70.log",
+        "name": "consumer007-mp-0",
+        "pid": 75935
+      },
+      {
+        "exit_code": null,
+        "log_path": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_007/results/corrected/H-932cce70/consumer007-mp-1-H-932cce70.log",
+        "name": "consumer007-mp-1",
+        "pid": 75936
+      },
+      {
+        "exit_code": null,
+        "log_path": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_007/results/corrected/H-932cce70/consumer007-mp-2-H-932cce70.log",
+        "name": "consumer007-mp-2",
+        "pid": 75937
+      },
+      {
+        "exit_code": null,
+        "log_path": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_007/results/corrected/H-932cce70/consumer007-mp-3-H-932cce70.log",
+        "name": "consumer007-mp-3",
+        "pid": 75938
+      }
+    ],
+    "workers": 4,
+    "working_tree_dirty": true
+  },
+  "evidence_set": "corrected",
+  "experiment": "007",
+  "git_sha": "7f48807cfe787ee6d3823589acf6e93b15c04aaf",
+  "logical_operations_completed": 16,
+  "logical_operations_offered": 16,
+  "logical_operations_unresolved": 0,
+  "maximum_downstream_concurrency": 4,
+  "ok": true,
+  "reconciliation_status": "ok",
+  "recorded_at": "2026-12-05T23:42:21.693523+00:00",
+  "repetition": 1,
+  "run_id": "H-932cce70",
+  "scenario": "H",
+  "status_porcelain": "M README.md\n M app/config.py\n M app/laboratory.py\n M app/outbox/faults.py\n M compose.yaml\n M consumer/bootstrap.py\n M consumer/main.py\n M consumer/settings.py\n M docker/postgres/init-experiment-dbs.sql\n M experiments/experiment_006/scenarios.py\n M pyproject.toml\n?? consumer/breaker.py\n?? consumer/bulkhead.py\n?? consumer/coordination.py\n?? consumer/downstream_client.py\n?? consumer/pipeline.py\n?? consumer/retry_models.py\n?? consumer/retry_service.py\n?? docs/adr/0008-recovery-policies-circuit-breakers-durable-replay.md\n?? docs/experiment-007-final-publication-evidence.md\n?? docs/experiment-007-technical-evidence-report.md\n?? downstream/\n?? experiments/experiment_006/results/pilot/C-0fdf71bf/\n?? experiments/experiment_006/results/pilot/C-14c84124/\n?? experiments/experiment_006/results/pilot/C-1e8ba0d2/\n?? experiments/experiment_006/results/pilot/C-3f9d6f3e/\n?? experiments/experiment_006/results/pilot/C-93683be8/\n?? experiments/experiment_006/results/pilot/C-a9e11ab4/\n?? experiments/experiment_006/results/pilot/F-4c95b49e/\n?? experiments/experiment_006/results/pilot/F-75c1e395/\n?? experiments/experiment_006/results/pilot/F-77da763a/\n?? experiments/experiment_006/results/pilot/F-7daa9171/\n?? experiments/experiment_006/results/pilot/F-859378aa/\n?? experiments/experiment_006/results/pilot/F-87e6d174/\n?? experiments/experiment_006/results/pilot/F-a96acd07/\n?? experiments/experiment_006/results/pilot/F-e6f19fd0/\n?? experiments/experiment_006/results/pilot/G-02c81b7a/\n?? experiments/experiment_006/results/pilot/G-2b568058/\n?? experiments/experiment_006/results/pilot/G-2be4a419/\n?? experiments/experiment_006/results/pilot/G-3ccbd69c/\n?? experiments/experiment_006/results/pilot/G-b7e371fe/\n?? experiments/experiment_006/results/pilot/G-bd12de20/\n?? experiments/experiment_006/results/pilot/H-09f78bd7/\n?? experiments/experiment_006/results/pilot/H-0fe0195d/\n?? experiments/experiment_006/results/pilot/H-22ed653e/\n?? experiments/experiment_006/results/pilot/H-240cd1ca/\n?? experiments",
+  "strategy": "breaker_multiprocess_coordinated",
+  "supersedes": null,
+  "supplements": "matrix-G/H",
+  "time_to_first_completion_ms": 341.174,
+  "time_to_sustained_completion_ms": 449.011,
+  "working_tree_dirty": true
+}

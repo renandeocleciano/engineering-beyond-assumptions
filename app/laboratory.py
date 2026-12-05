@@ -13,7 +13,12 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
 _ALLOWED_DB_NAMES = frozenset(
-    {"experiments", "experiments_provider", "experiments_consumer"}
+    {
+        "experiments",
+        "experiments_provider",
+        "experiments_consumer",
+        "experiments_downstream",
+    }
 )
 _ALLOWED_HOSTS = frozenset({"localhost", "127.0.0.1", "db", "::1"})
 
@@ -113,11 +118,35 @@ def truncate_consumer_tables(*, consumer_database_url: str | None = None) -> Non
         with engine.begin() as conn:
             tables: list[str] = []
             for name in (
+                "replay_authorizations",
+                "probe_leases",
+                "aggregate_gap_blocks",
+                "retry_work",
                 "consumer_delivery_metrics",
                 "financial_projections",
                 "processed_events",
                 "currency_totals",
             ):
+                if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
+                    tables.append(name)
+            if not tables:
+                return
+            conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
+    finally:
+        engine.dispose()
+
+
+def truncate_downstream_tables(*, downstream_database_url: str | None = None) -> None:
+    """Reset independent downstream Financial Operations tables."""
+    from app.config import Settings
+
+    raw = downstream_database_url or Settings().downstream_database_url
+    require_laboratory_database_url(raw)
+    engine = create_engine(raw)
+    try:
+        with engine.begin() as conn:
+            tables: list[str] = []
+            for name in ("downstream_http_attempts", "downstream_operations"):
                 if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
                     tables.append(name)
             if not tables:
@@ -138,3 +167,11 @@ def reset_experiment_006_state(engine: Engine) -> None:
     truncate_payment_tables(engine)
     truncate_provider_tables()
     truncate_consumer_tables()
+
+
+def reset_experiment_007_state(engine: Engine) -> None:
+    """Truncate payments, outbox, provider, consumer retry, and downstream for Exp007."""
+    truncate_payment_tables(engine)
+    truncate_provider_tables()
+    truncate_consumer_tables()
+    truncate_downstream_tables()

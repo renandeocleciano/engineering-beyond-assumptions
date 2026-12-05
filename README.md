@@ -26,6 +26,7 @@ The goal is not to demonstrate that one technology is universally better than an
 | **004 — Retries and overload** | Can retries amplify outages, and can admission control preserve tail latency? | Remediated + corrected matrix | [Protocol and results](experiments/experiment_004/README.md) |
 | **005 — Provider uncertainty** | What happens when a provider charge succeeds but the response is lost? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_005/README.md) |
 | **006 — Transactional outbox** | Can a committed payment lose its event, and can outbox + consumer dedupe close the gaps? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_006/README.md) |
+| **007 — Recovery amplification** | Can retries and breakers amplify or delay recovery under downstream outage? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_007/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -96,6 +97,19 @@ keep one effect under redelivery. Protocol:
 [0007](docs/adr/0007-transactional-outbox-at-least-once-delivery.md).
 Audit: [technical evidence report](docs/experiment-006-technical-evidence-report.md).
 
+### Experiment 007: recovery amplification and circuit breakers
+
+Experiment 007 is **recorded** (READY WITH QUALIFICATIONS). An independent downstream
+Financial Operations service (`experiments_downstream`) receives stable `operation_id`
+effects under controlled fault phases. Consumers use durable `retry_work`, local Circuit
+Breakers, optional coordinated HALF_OPEN probe leases, bulkheads, and a scoped recovery
+controller. Matrix A–H (3 reps): immediate retry amplified HTTP ≈5× with 0 completions;
+local breakers completed all offered ops at ≈1.25× amplification; blind replay amplified
+unhealthy traffic; controlled replay gated on readiness. Protocol:
+[Experiment 007](experiments/experiment_007/README.md). ADR:
+[0008](docs/adr/0008-recovery-policies-circuit-breakers-durable-replay.md).
+Audit: [technical evidence report](docs/experiment-007-technical-evidence-report.md).
+
 ## Architecture at a glance
 
 ```text
@@ -108,13 +122,15 @@ Client / test runner
         |
         | HTTP                    Outbox Relay ──► RabbitMQ ──► Consumer
         v                                                      |
-    Provider simulator FastAPI                                 v
-        |                                         PostgreSQL (experiments_consumer)
-        v
-    PostgreSQL (experiments_provider charges)
+    Provider simulator FastAPI                    breaker/retry/bulkhead
+        |                                                      |
+        v                                                      v
+    PostgreSQL (experiments_provider)          Downstream Financial Ops HTTP
+                                               PostgreSQL (experiments_downstream)
+                                               + consumer DB (experiments_consumer)
 
 Experiment runners exercise failure and recovery strategies
-and record local + broker + consumer evidence.
+and record local + broker + consumer + downstream evidence.
 ```
 
 Kafka, agents, and additional services remain deferred until a later experiment needs them.

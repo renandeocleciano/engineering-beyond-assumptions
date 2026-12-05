@@ -1,0 +1,2 @@
+2026-12-05 20:40:39,985 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-05 20:40:39,993 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=efc0e204-e91f-5a2b-8ae2-cadcf6593229 pid=74978

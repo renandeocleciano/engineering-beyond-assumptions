@@ -9,6 +9,12 @@ from consumer.models import (  # noqa: F401
     FinancialProjection,
     ProcessedEvent,
 )
+from consumer.retry_models import (  # noqa: F401
+    AggregateGapBlock,
+    ProbeLease,
+    ReplayAuthorization,
+    RetryWork,
+)
 
 
 def main() -> None:

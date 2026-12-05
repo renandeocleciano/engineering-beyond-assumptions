@@ -1,0 +1,16 @@
+INFO:     Started server process [73806]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63661 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63662 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63663 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63672 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63896 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64083 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64084 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64086 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [73806]

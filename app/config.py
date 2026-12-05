@@ -45,3 +45,13 @@ class Settings(BaseSettings):
     experiment_006_crash_after: str = ""
     experiment_006_crash_event_id: str = ""
     experiment_006_run_id: str = ""
+
+    # Experiment 007 — recovery policies / circuit breakers / durable replay.
+    experiment_007_lab: bool = False
+    experiment_007_crash_after: str = ""
+    experiment_007_crash_event_id: str = ""
+    experiment_007_run_id: str = ""
+    downstream_base_url: str = "http://127.0.0.1:8002"
+    downstream_database_url: str = (
+        "postgresql+psycopg://experiments:experiments@localhost:5434/experiments_downstream"
+    )

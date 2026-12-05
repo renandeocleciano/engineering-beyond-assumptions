@@ -1,0 +1,187 @@
+{
+  "experiment": "007",
+  "failed": 0,
+  "passed": 24,
+  "recorded_at": "2026-12-05T23:23:27.867615+00:00",
+  "repetitions": 3,
+  "results": [
+    {
+      "attempt_amplification": 5.0,
+      "completed": 0,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "A"
+    },
+    {
+      "attempt_amplification": 5.0,
+      "completed": 0,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "A"
+    },
+    {
+      "attempt_amplification": 5.0,
+      "completed": 0,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "A"
+    },
+    {
+      "attempt_amplification": 5.0,
+      "completed": 4,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "B"
+    },
+    {
+      "attempt_amplification": 4.9167,
+      "completed": 2,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "B"
+    },
+    {
+      "attempt_amplification": 5.0,
+      "completed": 5,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "B"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "C"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "C"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "C"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "D"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "D"
+    },
+    {
+      "attempt_amplification": 1.25,
+      "completed": 12,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "D"
+    },
+    {
+      "attempt_amplification": 3.5,
+      "completed": 0,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "E"
+    },
+    {
+      "attempt_amplification": 3.5,
+      "completed": 0,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "E"
+    },
+    {
+      "attempt_amplification": 3.5,
+      "completed": 0,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "E"
+    },
+    {
+      "attempt_amplification": 1.5,
+      "completed": 3,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "F"
+    },
+    {
+      "attempt_amplification": 1.5,
+      "completed": 3,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "F"
+    },
+    {
+      "attempt_amplification": 1.5,
+      "completed": 3,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "F"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "G"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "G"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "G"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 1,
+      "scenario": "H"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 2,
+      "scenario": "H"
+    },
+    {
+      "attempt_amplification": 1.75,
+      "completed": 16,
+      "ok": true,
+      "repetition": 3,
+      "scenario": "H"
+    }
+  ],
+  "scenarios": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ]
+}

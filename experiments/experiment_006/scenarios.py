@@ -71,6 +71,7 @@ def _base_env(run_id: str, **overrides: str) -> dict[str, str]:
         "EXPERIMENT_006_CHECKPOINT_DIR": "/tmp/eba-exp006",
         "PAYMENT_PUBLICATION_MODE": "outbox",
         "CONSUMER_MODE": "safe",
+        "CONSUMER_PIPELINE": "projection_only",
     }
     # Prefer Settings provider URL if available via env default.
     from provider.settings import ProviderSettings

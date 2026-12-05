@@ -1,0 +1,137 @@
+{
+  "attempt_amplification": 1.5,
+  "backlog_remaining": 0,
+  "breaker_open_count": 0,
+  "breaker_rejections": 0,
+  "breaker_reopen_count": 0,
+  "dlq_count": 0,
+  "downstream_503_count": 6,
+  "downstream_http_attempts": 9,
+  "duplicate_business_effects": 0,
+  "evidence": {
+    "attempt_amplification": 1.5,
+    "attempts_per_completion": 3.0,
+    "backlog_remaining": 0,
+    "breaker_open_count": 0,
+    "breaker_rejections": 0,
+    "breaker_reopen_count": 0,
+    "completed_replays": [
+      {
+        "detail": null,
+        "replay_id": "6deb1202-8eb6-43ab-8fa3-2e90572299cf",
+        "status": "completed"
+      },
+      {
+        "detail": null,
+        "replay_id": "3e7715b0-282f-4f95-ab6f-c1dca6a4293f",
+        "status": "completed"
+      },
+      {
+        "detail": null,
+        "replay_id": "ba46c15e-76e5-43fd-a246-8d7636821473",
+        "status": "completed"
+      }
+    ],
+    "coordinated": false,
+    "dlq_count": 0,
+    "downstream_503_count": 6,
+    "downstream_http_attempts": 9,
+    "downstream_metrics": {
+      "accepted_requests": 3,
+      "active_requests": 0,
+      "capacity": 8,
+      "committed_effects": 3,
+      "conflict_responses": 0,
+      "duplicate_idempotent": 0,
+      "http_503": 6,
+      "latency_ms_p50": 3.778,
+      "latency_ms_p95": 12.234,
+      "latency_sample_count": 9,
+      "peak_concurrency": 1,
+      "permanent_failures": 0,
+      "phase": "healthy",
+      "rejected_requests": 6,
+      "timeouts_simulated": 0,
+      "total_http_requests": 9
+    },
+    "duplicate_business_effects": 0,
+    "logical_operations_completed": 3,
+    "logical_operations_offered": 6,
+    "logical_operations_unresolved": 3,
+    "maximum_downstream_concurrency": 1,
+    "prepared_at": "2026-12-05T23:22:47.200077+00:00",
+    "reconciliation": {
+      "classes": {
+        "COMPLETED": 3,
+        "PARKED": 3
+      },
+      "details": [
+        {
+          "class": "COMPLETED",
+          "operation_id": "30c60370-3e6a-5416-8533-4ceb818f50b7"
+        },
+        {
+          "class": "PARKED",
+          "operation_id": "4fc691ae-e8bd-5962-881b-fda542ede3be"
+        },
+        {
+          "class": "PARKED",
+          "operation_id": "90f2af26-309f-531d-b639-2d28ba6e4b71"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "252f81d8-0368-5490-b6f9-549d4ec677ea"
+        },
+        {
+          "class": "COMPLETED",
+          "operation_id": "4113a6cd-d7a5-577f-aae8-d90f191af332"
+        },
+        {
+          "class": "PARKED",
+          "operation_id": "59749804-ee73-5242-8acd-96c3ab071476"
+        }
+      ],
+      "downstream_effects": 3,
+      "downstream_http_attempts": 9,
+      "duplicate_business_effects": 0,
+      "operation_count": 6,
+      "processed_events": 3,
+      "projections": 3
+    },
+    "reconciliation_status": "ok",
+    "recovery_duration_ms": null,
+    "rejected_while_unhealthy": [
+      {
+        "detail": "downstream_not_ready",
+        "replay_id": "77486c82-2661-4afe-897e-bcd7eafafa8b",
+        "status": "rejected"
+      }
+    ],
+    "replay_http_attempts": 9,
+    "retry_amplification": 0.0,
+    "retry_exhausted_count": 0,
+    "retry_http_attempts": 0,
+    "run_id": "F-1fff7e81",
+    "strategy": "controlled",
+    "useful_completion_ratio": 0.5
+  },
+  "experiment": "007",
+  "git_sha": "7f48807cfe787ee6d3823589acf6e93b15c04aaf",
+  "logical_operations_completed": 3,
+  "logical_operations_offered": 6,
+  "logical_operations_unresolved": 3,
+  "maximum_downstream_concurrency": 1,
+  "ok": true,
+  "reconciliation_status": "ok",
+  "recorded_at": "2026-12-05T23:22:48.736961+00:00",
+  "recovery_duration_ms": null,
+  "repetition": 1,
+  "replay_http_attempts": 9,
+  "retry_exhausted_count": 0,
+  "retry_http_attempts": 0,
+  "run_id": "F-1fff7e81",
+  "scenario": "F",
+  "status_porcelain": "M app/config.py\n M app/laboratory.py\n M app/outbox/faults.py\n M compose.yaml\n M consumer/bootstrap.py\n M consumer/main.py\n M consumer/settings.py\n M docker/postgres/init-experiment-dbs.sql\n M pyproject.toml\n?? 07.md\n?? consumer/breaker.py\n?? consumer/bulkhead.py\n?? consumer/coordination.py\n?? consumer/downstream_client.py\n?? consumer/pipeline.py\n?? consumer/retry_models.py\n?? consumer/retry_service.py\n?? downstream/\n?? experiments/experiment_006/results/pilot/C-3f9d6f3e/\n?? experiments/experiment_006/results/pilot/F-77da763a/\n?? experiments/experiment_006/results/pilot/G-3ccbd69c/\n?? experiments/experiment_006/results/pilot/H-f55790e5/\n?? experiments/experiment_006/results/pilot/I-c3dd3392/\n?? experiments/experiment_007/\n?? tests/test_experiment_007_breaker.py\n?? tests/test_experiment_007_downstream.py\n?? tests/test_experiment_007_replay.py\n?? tests/test_experiment_007_retry.py\n?? tests/test_experiment_007_scenarios.py",
+  "strategy": "controlled_replay",
+  "working_tree_dirty": true
+}
