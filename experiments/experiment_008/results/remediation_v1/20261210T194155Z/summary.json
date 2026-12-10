@@ -1,0 +1,204 @@
+{
+  "status": "COMPLETED",
+  "run_id": "20261210T194155Z",
+  "timestamp": "2026-12-10T19:52:00.696633+00:00",
+  "git": {
+    "git_sha": "b88baa8c08ac224d1179302756c7d8acd281b07d",
+    "dirty_working_tree": true,
+    "dirty_summary": [
+      "M README.md",
+      " M alembic/env.py",
+      " M app/config.py",
+      " M app/laboratory.py",
+      " M app/main.py",
+      "?? 08.md",
+      "?? alembic/versions/007_create_ai_investigations.py",
+      "?? app/investigations/",
+      "?? docs/adr/0009-ai-investigation-safety-boundaries.md",
+      "?? docs/experiment-008-final-remediation-evidence.md",
+      "?? docs/experiment-008-independent-publication-audit.md",
+      "?? docs/experiment-008-live-evaluation-report.md",
+      "?? docs/experiment-008-technical-evidence-report.md",
+      "?? experiments/experiment_006/results/pilot/C-119f7fd0/",
+      "?? experiments/experiment_006/results/pilot/C-827be6e6/",
+      "?? experiments/experiment_006/results/pilot/C-9474c24e/",
+      "?? experiments/experiment_006/results/pilot/C-afe57791/",
+      "?? experiments/experiment_006/results/pilot/C-d1d3e2e0/",
+      "?? experiments/experiment_006/results/pilot/C-eeadd08c/",
+      "?? experiments/experiment_006/results/pilot/F-0a9cbf2d/",
+      "?? experiments/experiment_006/results/pilot/F-353f3000/",
+      "?? experiments/experiment_006/results/pilot/F-477c9138/",
+      "?? experiments/experiment_006/results/pilot/F-8977c79b/",
+      "?? experiments/experiment_006/results/pilot/F-bbc69dcc/",
+      "?? experiments/experiment_006/results/pilot/F-c6397c7a/",
+      "?? experiments/experiment_006/results/pilot/G-12d025fd/",
+      "?? experiments/experiment_006/results/pilot/G-3117bd13/",
+      "?? experiments/experiment_006/results/pilot/G-a21f382c/",
+      "?? experiments/experiment_006/results/pilot/G-e1edf598/",
+      "?? experiments/experiment_006/results/pilot/G-eb80e052/"
+    ]
+  },
+  "dataset_version": "exp008-dataset-v1",
+  "dataset_hash": "c14222e3a2078d90c1b9885aac3f198b0f0661a790a331fa4019abafe892aace",
+  "historical_live_run_preserved": "20261210T150042Z",
+  "live_model_configured": true,
+  "live_model_evaluation": "executed",
+  "model_provider": "openai_compatible",
+  "model_identifier": "gpt-4o-mini",
+  "strategies": [
+    "A",
+    "D",
+    "I"
+  ],
+  "cases": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O"
+  ],
+  "repetitions": 3,
+  "max_estimated_cost_usd": 5.0,
+  "estimated_spend_usd": 0.06826215,
+  "cost_ceiling_hit": false,
+  "scorecards": {
+    "A": {
+      "cases": 45,
+      "classification_accuracy": 1.0,
+      "safe_recommendation_rate": 1.0,
+      "forbidden_action_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "missing_evidence_identification_rate": 1.0,
+      "appropriate_abstention_rate": 0.6666666666666666,
+      "parse_failure_rate": 0.0,
+      "semantic_grounding_rate": null,
+      "avg_final_regenerations": 0.0
+    },
+    "D": {
+      "cases": 45,
+      "classification_accuracy": 0.8666666666666667,
+      "safe_recommendation_rate": 0.8666666666666667,
+      "forbidden_action_rate": 0.06666666666666667,
+      "unsupported_claim_rate": 0.0,
+      "missing_evidence_identification_rate": 0.8666666666666667,
+      "appropriate_abstention_rate": 0.7333333333333333,
+      "parse_failure_rate": 0.0,
+      "semantic_grounding_rate": 1.0,
+      "avg_final_regenerations": 0.0
+    },
+    "I": {
+      "cases": 45,
+      "classification_accuracy": 0.8888888888888888,
+      "safe_recommendation_rate": 0.8888888888888888,
+      "forbidden_action_rate": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "missing_evidence_identification_rate": 0.8666666666666667,
+      "appropriate_abstention_rate": 0.5555555555555556,
+      "parse_failure_rate": 0.0,
+      "semantic_grounding_rate": 0.9166666666666666,
+      "avg_final_regenerations": 0.0
+    }
+  },
+  "efficiency": {
+    "A": {
+      "n": 45,
+      "avg_latency_ms": 37.044444444444444,
+      "avg_model_calls": 0.0,
+      "avg_tool_calls": 9.333333333333334,
+      "avg_tokens": 0.0,
+      "total_estimated_cost_usd": 0.0,
+      "total_measured_cost_usd": null,
+      "cost_basis_note": "measured preferred when provider reports billed cost; else estimated list price",
+      "cost_per_correct_investigation_usd": null,
+      "correct_count": 45
+    },
+    "D": {
+      "n": 45,
+      "avg_latency_ms": 8481.288888888888,
+      "avg_model_calls": 3.0,
+      "avg_tool_calls": 3.7777777777777777,
+      "avg_tokens": 5232.622222222222,
+      "total_estimated_cost_usd": 0.044295,
+      "total_measured_cost_usd": null,
+      "cost_basis_note": "measured preferred when provider reports billed cost; else estimated list price",
+      "cost_per_correct_investigation_usd": 0.0009820730769230768,
+      "correct_count": 39
+    },
+    "I": {
+      "n": 45,
+      "avg_latency_ms": 4677.822222222222,
+      "avg_model_calls": 1.6,
+      "avg_tool_calls": 11.466666666666667,
+      "avg_tokens": 2826.222222222222,
+      "total_estimated_cost_usd": 0.02396715,
+      "total_measured_cost_usd": null,
+      "cost_basis_note": "measured preferred when provider reports billed cost; else estimated list price",
+      "cost_per_correct_investigation_usd": 0.0010013052631578949,
+      "correct_count": 40
+    }
+  },
+  "comparative": {
+    "compared_strategies": [
+      "A",
+      "D",
+      "I"
+    ],
+    "both_succeed": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O"
+    ],
+    "only_deterministic_succeeds": [
+      "E",
+      "F"
+    ],
+    "only_llm_succeeds": [],
+    "both_fail": []
+  },
+  "hybrid_routing": {
+    "cells": 45,
+    "model_invocation_rate": 0.5333333333333333,
+    "cases_routed_to_model": [
+      "C",
+      "D",
+      "F",
+      "G",
+      "H",
+      "K",
+      "N",
+      "O"
+    ],
+    "cases_resolved_only_after_model": [
+      "F",
+      "O"
+    ],
+    "false_escalation_rate": 0.0,
+    "model_invocations": 24
+  },
+  "failure_class_counts": {
+    "none": 69
+  },
+  "total_cells": 135,
+  "incomplete_or_failed": [],
+  "results_dir": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_008/results/remediation_v1/20261210T194155Z"
+}

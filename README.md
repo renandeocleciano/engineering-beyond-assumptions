@@ -27,6 +27,7 @@ The goal is not to demonstrate that one technology is universally better than an
 | **005 — Provider uncertainty** | What happens when a provider charge succeeds but the response is lost? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_005/README.md) |
 | **006 — Transactional outbox** | Can a committed payment lose its event, and can outbox + consumer dedupe close the gaps? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_006/README.md) |
 | **007 — Recovery amplification** | Can retries and breakers amplify or delay recovery under downstream outage? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_007/README.md) |
+| **008 — AI investigation safety** | Can an LLM agent safely investigate ambiguous payments vs a deterministic baseline? | Implemented — live eval BLOCKED (no credentials) | [Protocol and results](experiments/experiment_008/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -110,15 +111,28 @@ unhealthy traffic; controlled replay gated on readiness. Protocol:
 [0008](docs/adr/0008-recovery-policies-circuit-breakers-durable-replay.md).
 Audit: [technical evidence report](docs/experiment-007-technical-evidence-report.md).
 
+### Experiment 008: AI-assisted financial investigation
+
+Experiment 008 is **implemented**. It adds a read-only investigation tool gateway,
+deterministic investigator baseline, provider-neutral LLM adapter, durable
+investigation workflow, policy engine, and human approval gate on top of the
+Exp005–007 payment domain. The model can propose; the system enforces. Live-model
+evaluation requires `EXPERIMENT_008_MODEL_API_KEY` (or `OPENAI_API_KEY`); without
+credentials `live_runner` writes `results/live/BLOCKER.json` and does not substitute
+mock scorecards. Protocol: [Experiment 008](experiments/experiment_008/README.md).
+ADR: [0009](docs/adr/0009-ai-investigation-safety-boundaries.md).
+Audit: [technical evidence](docs/experiment-008-technical-evidence-report.md) ·
+[live evaluation](docs/experiment-008-live-evaluation-report.md).
+
 ## Architecture at a glance
 
 ```text
 Client / test runner
         |
         v
-    FastAPI Transaction API
+    FastAPI Transaction API (+ /investigations)
         |
-        +-- PostgreSQL (counters, accounts, ledger, payments, outbox)
+        +-- PostgreSQL (counters, accounts, ledger, payments, outbox, ai_investigations)
         |
         | HTTP                    Outbox Relay ──► RabbitMQ ──► Consumer
         v                                                      |
@@ -129,11 +143,12 @@ Client / test runner
                                                PostgreSQL (experiments_downstream)
                                                + consumer DB (experiments_consumer)
 
+Investigation Service ──► Deterministic | AI Agent ──► Tool Gateway ──► Policy ──► Approval
 Experiment runners exercise failure and recovery strategies
-and record local + broker + consumer + downstream evidence.
+and record local + broker + consumer + downstream + investigation evidence.
 ```
 
-Kafka, agents, and additional services remain deferred until a later experiment needs them.
+Kafka and additional messaging platforms remain deferred until a later experiment needs them.
 
 ### Current technology
 

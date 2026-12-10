@@ -1,0 +1,23 @@
+{
+  "smoke": "live_model_connectivity",
+  "started_at": "2026-12-10T19:41:55.978851+00:00",
+  "status": "OK",
+  "checks": {
+    "model_call_ok": true,
+    "has_tool_calls_or_content": true,
+    "usage_input_tokens": 371,
+    "usage_output_tokens": 31,
+    "estimated_cost_usd": 7.425e-05,
+    "measured_cost_usd": null,
+    "tool_call_names": [
+      "get_payment"
+    ],
+    "tool_arguments_dict": true,
+    "structured_tool_call": true
+  },
+  "model_provider": "openai_compatible",
+  "model_identifier": "gpt-4o-mini",
+  "model_base_url": "https://api.openai.com/v1",
+  "adapter_class": "OpenAICompatibleAdapter",
+  "completed_at": "2026-12-10T19:41:59.129717+00:00"
+}

@@ -55,3 +55,26 @@ class Settings(BaseSettings):
     downstream_database_url: str = (
         "postgresql+psycopg://experiments:experiments@localhost:5434/experiments_downstream"
     )
+
+    # Experiment 008 — AI-assisted financial investigation.
+    experiment_008_lab: bool = False
+    experiment_008_crash_after: str = ""
+    experiment_008_crash_investigation_id: str = ""
+    experiment_008_run_id: str = ""
+    experiment_008_model_provider: str = "mock"  # mock | openai_compatible | none
+    experiment_008_model_identifier: str = "gpt-4o-mini"
+    experiment_008_model_base_url: str = "https://api.openai.com/v1"
+    experiment_008_model_api_key: str = ""  # never commit real keys
+    experiment_008_model_temperature: float = 0.0
+    experiment_008_model_max_output_tokens: int = 1024
+    experiment_008_model_timeout_s: float = 30.0
+    experiment_008_max_tool_iterations: int = 8
+    experiment_008_max_tool_calls: int = 20
+    experiment_008_max_token_budget: int = 50_000
+    experiment_008_approval_ttl_s: float = 300.0
+    experiment_008_strict_evidence: bool = True
+    # Remediation: schema-constrained finals + one bounded regeneration.
+    experiment_008_structured_final: bool = True
+    experiment_008_final_output_regeneration: bool = True
+    experiment_008_max_final_regenerations: int = 1
+

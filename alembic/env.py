@@ -3,6 +3,15 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.config import Settings
 from app.db import Base
+from app.investigations.models import (  # noqa: F401
+    AiActionExecution,
+    AiApprovalRequest,
+    AiEvidence,
+    AiInvestigation,
+    AiInvestigationStep,
+    AiRecommendation,
+    AiToolCall,
+)
 from app.ledger.models import (  # noqa: F401
     Account,
     Funding,

@@ -75,6 +75,13 @@ def truncate_payment_tables(engine: Engine) -> None:
             return
         tables: list[str] = []
         for name in (
+            "ai_action_executions",
+            "ai_approval_requests",
+            "ai_recommendations",
+            "ai_evidence",
+            "ai_tool_calls",
+            "ai_investigation_steps",
+            "ai_investigations",
             "outbox_publish_attempts",
             "outbox_events",
             "payment_events",
@@ -171,6 +178,14 @@ def reset_experiment_006_state(engine: Engine) -> None:
 
 def reset_experiment_007_state(engine: Engine) -> None:
     """Truncate payments, outbox, provider, consumer retry, and downstream for Exp007."""
+    truncate_payment_tables(engine)
+    truncate_provider_tables()
+    truncate_consumer_tables()
+    truncate_downstream_tables()
+
+
+def reset_experiment_008_state(engine: Engine) -> None:
+    """Truncate investigation + payment laboratory state for Exp008 cells."""
     truncate_payment_tables(engine)
     truncate_provider_tables()
     truncate_consumer_tables()

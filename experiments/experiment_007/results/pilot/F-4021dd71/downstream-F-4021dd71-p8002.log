@@ -1,0 +1,25 @@
+INFO:     Started server process [89250]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59903 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59904 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59905 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59906 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59909 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59910 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59911 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59912 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59913 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59914 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59915 - "GET /downstream/operations/7a75ad21-e219-5c6f-9ddb-e2f3bf740178 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59916 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59917 - "GET /downstream/operations/a7067992-91d0-5db8-a342-1efa184277e9 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59918 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59919 - "GET /downstream/operations/98904cf9-ad7b-5ca4-9cfb-16a085789b5d HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59920 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59921 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89250]

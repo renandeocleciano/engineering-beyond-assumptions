@@ -1,0 +1,44 @@
+INFO:     Started server process [89089]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59472 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59473 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59474 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59505 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59507 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59508 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59506 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59519 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59522 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59520 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59521 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59523 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59524 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59525 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59526 - "POST /downstream/operations HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:59527 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59528 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59529 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59530 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59531 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59532 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59533 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59534 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59535 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59536 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59537 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59538 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59539 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59540 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59541 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59542 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59544 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59543 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59546 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59547 - "POST /downstream/operations HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59548 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89089]
