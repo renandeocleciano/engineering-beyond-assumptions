@@ -1,0 +1,82 @@
+{
+  "scenario": "AFTER_APPROVAL_COMMIT",
+  "mode": "promote",
+  "pid": 57558,
+  "exit_code": 33,
+  "hard_os_exit": true,
+  "started_at": "2026-12-18T00:38:53.160308+00:00",
+  "finished_at": "2026-12-18T00:38:57.482734+00:00",
+  "marker": {
+    "phase": "post_eval",
+    "pid": 57558,
+    "candidate_pk": "da47c0f2-55e9-411f-91ab-3cd017b70168",
+    "state": "ELIGIBLE",
+    "snapshot_sha": "d8796b245f171f0293219f975f932770684c1e4dc88b218b06462e6d5fc05b63",
+    "disposition": "ELIGIBLE",
+    "checkpoint": "AFTER_APPROVAL_COMMIT",
+    "ts": "2026-12-18T00:38:57.470099+00:00"
+  },
+  "stdout_tail": "",
+  "recovery": {
+    "scenario": "AFTER_APPROVAL_COMMIT",
+    "recovery_action": "resume_from_approved",
+    "candidate": {
+      "id": "da47c0f2-55e9-411f-91ab-3cd017b70168",
+      "state": "APPROVED",
+      "candidate_id": "financial-agent-baseline-deterministic",
+      "active_flag": false
+    },
+    "evaluations": [
+      {
+        "run_id": "crash-eval-57558",
+        "status": "COMPLETED",
+        "evidence_sha256": "d8796b245f171f0293219f975f932770684c1e4dc88b218b06462e6d5fc05b63"
+      }
+    ],
+    "snapshots": 1,
+    "approvals": [
+      {
+        "id": "9c96d249-5549-4cb8-9b88-b3b5d59291ca",
+        "status": "ACTIVE",
+        "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "REGISTERED",
+        "to": "EVALUATING",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "EVALUATING",
+        "to": "EVALUATED",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "EVALUATED",
+        "to": "ELIGIBLE",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "ELIGIBLE",
+        "to": "APPROVED",
+        "actor": "lab-approver"
+      }
+    ],
+    "active": {
+      "candidate_id": null,
+      "revision": null,
+      "manifest_sha256": null
+    },
+    "rollbacks": [],
+    "recovered_at": "2026-12-18T00:38:57.482362+00:00"
+  },
+  "verified": {
+    "process_exited_33": true,
+    "durable_state_readable": true,
+    "evidence_durable": true,
+    "approval_durable": true,
+    "rollback_recovered": true,
+    "not_promoted_before_cas": true
+  }
+}

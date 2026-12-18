@@ -1,0 +1,12 @@
+{
+  "git_sha": "4f200f41c99b70141feac1710cddb0e6fb89555c",
+  "dirty": true,
+  "dirty_count": 92,
+  "run_id": "20261218T003835Z",
+  "alembic_head_expected": "009",
+  "policy_version": "exp009-policy-v1",
+  "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2",
+  "dataset_sha256": "5fea1036dac24b43f686c12d35d3c623eeec87e147865dfe5b5ebd0120077369",
+  "historical_matrix_preserved": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/experiments/experiment_009/results/matrix/LATEST.json",
+  "historical_audit_preserved": "/Users/renandeocleciano/Projetos/engineering-beyond-assumptions/docs/experiment-009-independent-publication-audit.md"
+}

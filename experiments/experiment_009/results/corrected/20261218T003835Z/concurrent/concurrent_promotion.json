@@ -1,0 +1,50 @@
+{
+  "evidence_kind": "multi_process_concurrent_promotion",
+  "run_id": "20261218T004647Z-14665d1c",
+  "expected_revision_at_race": 1,
+  "worker_a": {
+    "ok": true,
+    "winner": false,
+    "pid": 62247,
+    "actor": "worker-a",
+    "started": "2026-12-18T00:46:47.417928+00:00",
+    "finished": "2026-12-18T00:46:47.436237+00:00",
+    "error": "active_version_conflict",
+    "detail": "active version conflict for scope=lab.investigation: expected_revision=1 observed_revision=2 winner=financial-agent-candidate-canary-regression-lab:v1-lab"
+  },
+  "worker_b": {
+    "ok": true,
+    "winner": true,
+    "pid": 62248,
+    "actor": "worker-b",
+    "started": "2026-12-18T00:46:47.415309+00:00",
+    "finished": "2026-12-18T00:46:47.435270+00:00",
+    "candidate_id": "financial-agent-candidate-canary-regression-lab",
+    "candidate_version": "v1-lab",
+    "revision": 2,
+    "manifest_sha256": "0691d64eb06e2fce2098b9c2d7b435f05c05dfc48f296abf16a6fbf88d285cb1"
+  },
+  "worker_a_exit": 0,
+  "worker_b_exit": 0,
+  "worker_a_stdout": "",
+  "worker_b_stdout": "",
+  "winners_count": 1,
+  "losers_count": 1,
+  "final_active": {
+    "candidate_id": "financial-agent-candidate-canary-regression-lab",
+    "candidate_version": "v1-lab",
+    "manifest_sha256": "0691d64eb06e2fce2098b9c2d7b435f05c05dfc48f296abf16a6fbf88d285cb1",
+    "revision": 2,
+    "updated_by": "worker-b"
+  },
+  "idempotent_winner_retry": true,
+  "loser_retry_overwrote": false,
+  "transition_count": 11,
+  "verified": {
+    "single_winner": true,
+    "loser_conflict": true,
+    "no_conflicting_active": true,
+    "idempotent": true,
+    "loser_cannot_overwrite": true
+  }
+}

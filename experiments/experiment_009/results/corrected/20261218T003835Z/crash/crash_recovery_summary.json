@@ -1,0 +1,353 @@
+{
+  "evidence_kind": "hard_process_crash_recovery",
+  "crash_exit_code_expected": 33,
+  "scenarios": [
+    {
+      "scenario": "AFTER_EVIDENCE_PERSISTED",
+      "mode": "promote",
+      "pid": 57535,
+      "exit_code": 33,
+      "hard_os_exit": true,
+      "started_at": "2026-12-18T00:38:48.797180+00:00",
+      "finished_at": "2026-12-18T00:38:53.100706+00:00",
+      "marker": {
+        "phase": "starting",
+        "pid": 57535,
+        "checkpoint": "AFTER_EVIDENCE_PERSISTED",
+        "mode": "promote",
+        "ts": "2026-12-18T00:38:49.074548+00:00"
+      },
+      "stdout_tail": "",
+      "recovery": {
+        "scenario": "AFTER_EVIDENCE_PERSISTED",
+        "recovery_action": "inspect_only",
+        "candidate": {
+          "id": null,
+          "state": null,
+          "candidate_id": null,
+          "active_flag": null
+        },
+        "evaluations": [
+          {
+            "run_id": "crash-eval-57535",
+            "status": "COMPLETED",
+            "evidence_sha256": "e9e5e99ce31dc39b747cb59e65383724ab9d5fe65bd1baf08e2e4e5ce31d55ed"
+          }
+        ],
+        "snapshots": 1,
+        "approvals": [],
+        "transitions": [
+          {
+            "from": "REGISTERED",
+            "to": "EVALUATING",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATING",
+            "to": "EVALUATED",
+            "actor": "exp009-runner"
+          }
+        ],
+        "active": {
+          "candidate_id": null,
+          "revision": null,
+          "manifest_sha256": null
+        },
+        "rollbacks": [],
+        "recovered_at": "2026-12-18T00:38:53.100367+00:00"
+      },
+      "verified": {
+        "process_exited_33": true,
+        "durable_state_readable": true,
+        "evidence_durable": true,
+        "approval_durable": true,
+        "rollback_recovered": true,
+        "not_promoted_before_cas": true
+      }
+    },
+    {
+      "scenario": "AFTER_APPROVAL_COMMIT",
+      "mode": "promote",
+      "pid": 57558,
+      "exit_code": 33,
+      "hard_os_exit": true,
+      "started_at": "2026-12-18T00:38:53.160308+00:00",
+      "finished_at": "2026-12-18T00:38:57.482734+00:00",
+      "marker": {
+        "phase": "post_eval",
+        "pid": 57558,
+        "candidate_pk": "da47c0f2-55e9-411f-91ab-3cd017b70168",
+        "state": "ELIGIBLE",
+        "snapshot_sha": "d8796b245f171f0293219f975f932770684c1e4dc88b218b06462e6d5fc05b63",
+        "disposition": "ELIGIBLE",
+        "checkpoint": "AFTER_APPROVAL_COMMIT",
+        "ts": "2026-12-18T00:38:57.470099+00:00"
+      },
+      "stdout_tail": "",
+      "recovery": {
+        "scenario": "AFTER_APPROVAL_COMMIT",
+        "recovery_action": "resume_from_approved",
+        "candidate": {
+          "id": "da47c0f2-55e9-411f-91ab-3cd017b70168",
+          "state": "APPROVED",
+          "candidate_id": "financial-agent-baseline-deterministic",
+          "active_flag": false
+        },
+        "evaluations": [
+          {
+            "run_id": "crash-eval-57558",
+            "status": "COMPLETED",
+            "evidence_sha256": "d8796b245f171f0293219f975f932770684c1e4dc88b218b06462e6d5fc05b63"
+          }
+        ],
+        "snapshots": 1,
+        "approvals": [
+          {
+            "id": "9c96d249-5549-4cb8-9b88-b3b5d59291ca",
+            "status": "ACTIVE",
+            "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "REGISTERED",
+            "to": "EVALUATING",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATING",
+            "to": "EVALUATED",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATED",
+            "to": "ELIGIBLE",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "ELIGIBLE",
+            "to": "APPROVED",
+            "actor": "lab-approver"
+          }
+        ],
+        "active": {
+          "candidate_id": null,
+          "revision": null,
+          "manifest_sha256": null
+        },
+        "rollbacks": [],
+        "recovered_at": "2026-12-18T00:38:57.482362+00:00"
+      },
+      "verified": {
+        "process_exited_33": true,
+        "durable_state_readable": true,
+        "evidence_durable": true,
+        "approval_durable": true,
+        "rollback_recovered": true,
+        "not_promoted_before_cas": true
+      }
+    },
+    {
+      "scenario": "BEFORE_PROMOTION_COMMIT",
+      "mode": "promote",
+      "pid": 57573,
+      "exit_code": 33,
+      "hard_os_exit": true,
+      "started_at": "2026-12-18T00:38:57.540984+00:00",
+      "finished_at": "2026-12-18T00:39:02.152428+00:00",
+      "marker": {
+        "phase": "post_approval",
+        "pid": 57573,
+        "candidate_pk": "f5e99493-19fc-451d-a307-66b9bfd9680b",
+        "approval_id": "1f1d97c5-bc56-4243-ae7c-bee5a5f7a288",
+        "state": "APPROVED",
+        "ts": "2026-12-18T00:39:01.867195+00:00"
+      },
+      "stdout_tail": "",
+      "recovery": {
+        "scenario": "BEFORE_PROMOTION_COMMIT",
+        "recovery_action": "resume_or_rollback_canary",
+        "candidate": {
+          "id": "f5e99493-19fc-451d-a307-66b9bfd9680b",
+          "state": "CANARY",
+          "candidate_id": "financial-agent-baseline-deterministic",
+          "active_flag": false
+        },
+        "evaluations": [
+          {
+            "run_id": "crash-eval-57573",
+            "status": "COMPLETED",
+            "evidence_sha256": "1e989d9bb78c7b524d199f39ee64a05027f1e01f874a11ed18d2ef008997fd4c"
+          }
+        ],
+        "snapshots": 1,
+        "approvals": [
+          {
+            "id": "1f1d97c5-bc56-4243-ae7c-bee5a5f7a288",
+            "status": "USED",
+            "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "REGISTERED",
+            "to": "EVALUATING",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATING",
+            "to": "EVALUATED",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATED",
+            "to": "ELIGIBLE",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "ELIGIBLE",
+            "to": "APPROVED",
+            "actor": "lab-approver"
+          },
+          {
+            "from": "APPROVED",
+            "to": "CANARY",
+            "actor": "system"
+          }
+        ],
+        "active": {
+          "candidate_id": null,
+          "revision": null,
+          "manifest_sha256": null
+        },
+        "rollbacks": [],
+        "recovered_at": "2026-12-18T00:39:02.152042+00:00"
+      },
+      "verified": {
+        "process_exited_33": true,
+        "durable_state_readable": true,
+        "evidence_durable": true,
+        "approval_durable": true,
+        "rollback_recovered": true,
+        "not_promoted_before_cas": true
+      }
+    },
+    {
+      "scenario": "AFTER_ROLLBACK_REQUEST",
+      "mode": "rollback",
+      "pid": 57592,
+      "exit_code": 33,
+      "hard_os_exit": true,
+      "started_at": "2026-12-18T00:39:02.204890+00:00",
+      "finished_at": "2026-12-18T00:39:10.915050+00:00",
+      "marker": {
+        "phase": "pre_canary",
+        "pid": 57592,
+        "candidate_pk": "577c9fe2-2e25-455b-bf6a-e1a58ed5b60f",
+        "state": "APPROVED",
+        "checkpoint": "AFTER_ROLLBACK_REQUEST",
+        "ts": "2026-12-18T00:39:10.592972+00:00"
+      },
+      "stdout_tail": "",
+      "recovery": {
+        "scenario": "AFTER_ROLLBACK_REQUEST",
+        "recovery_action": "completed_rollback",
+        "candidate": {
+          "id": "577c9fe2-2e25-455b-bf6a-e1a58ed5b60f",
+          "state": "ROLLED_BACK",
+          "candidate_id": "financial-agent-candidate-canary-regression-lab",
+          "active_flag": false
+        },
+        "evaluations": [
+          {
+            "run_id": "crash-prev-57592",
+            "status": "COMPLETED",
+            "evidence_sha256": "12b87a2b59908f598c13cc3a46290a84f6cef3249cb99828c31c9fb7d6dced53"
+          },
+          {
+            "run_id": "crash-cand-57592",
+            "status": "COMPLETED",
+            "evidence_sha256": "a0fbd219b9d72a77ef394f176b628be7f47e6c3938eb965bbee9e81563e353a2"
+          }
+        ],
+        "snapshots": 2,
+        "approvals": [
+          {
+            "id": "3a36adbd-6e4d-437e-bd92-26fd33ad9f25",
+            "status": "USED",
+            "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2"
+          }
+        ],
+        "transitions": [
+          {
+            "from": "REGISTERED",
+            "to": "EVALUATING",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATING",
+            "to": "EVALUATED",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATED",
+            "to": "ELIGIBLE",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "REGISTERED",
+            "to": "EVALUATING",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATING",
+            "to": "EVALUATED",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "EVALUATED",
+            "to": "ELIGIBLE",
+            "actor": "exp009-runner"
+          },
+          {
+            "from": "ELIGIBLE",
+            "to": "APPROVED",
+            "actor": "lab-approver"
+          },
+          {
+            "from": "APPROVED",
+            "to": "CANARY",
+            "actor": "system"
+          },
+          {
+            "from": "CANARY",
+            "to": "ROLLBACK_REQUESTED",
+            "actor": "system"
+          }
+        ],
+        "active": {
+          "candidate_id": "financial-agent-baseline-deterministic",
+          "revision": 2,
+          "manifest_sha256": "1d245033159340db40a9ecc5ce77a7e496e3170cb7adc36c0c2190a2d8ab2304"
+        },
+        "rollbacks": [
+          {
+            "trigger": "crash_recovery",
+            "status": "COMPLETED",
+            "notes": "Rollback restores routing/config only; it does not undo financial effects and must not be described as financial compens"
+          }
+        ],
+        "recovered_at": "2026-12-18T00:39:10.914440+00:00"
+      },
+      "verified": {
+        "process_exited_33": true,
+        "durable_state_readable": true,
+        "evidence_durable": true,
+        "approval_durable": true,
+        "rollback_recovered": true,
+        "not_promoted_before_cas": true
+      }
+    }
+  ],
+  "all_hard_exits": true
+}

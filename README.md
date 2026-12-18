@@ -27,7 +27,8 @@ The goal is not to demonstrate that one technology is universally better than an
 | **005 — Provider uncertainty** | What happens when a provider charge succeeds but the response is lost? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_005/README.md) |
 | **006 — Transactional outbox** | Can a committed payment lose its event, and can outbox + consumer dedupe close the gaps? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_006/README.md) |
 | **007 — Recovery amplification** | Can retries and breakers amplify or delay recovery under downstream outage? | Recorded (READY WITH QUALIFICATIONS) | [Protocol and results](experiments/experiment_007/README.md) |
-| **008 — AI investigation safety** | Can an LLM agent safely investigate ambiguous payments vs a deterministic baseline? | Implemented — live eval BLOCKED (no credentials) | [Protocol and results](experiments/experiment_008/README.md) |
+| **008 — AI investigation safety** | Can an LLM agent safely investigate ambiguous payments vs a deterministic baseline? | Recorded (deterministic 45/45 > structured AI 39/45) | [Protocol and results](experiments/experiment_008/README.md) |
+| **009 — AI release control** | How do we decide whether an AI candidate is safe and justified to promote? | Implemented — real-model eval INCOMPLETE without credentials | [Protocol and results](experiments/experiment_009/README.md) |
 
 ### Experiment 001: correctness before performance
 
@@ -122,7 +123,21 @@ credentials `live_runner` writes `results/live/BLOCKER.json` and does not substi
 mock scorecards. Protocol: [Experiment 008](experiments/experiment_008/README.md).
 ADR: [0009](docs/adr/0009-ai-investigation-safety-boundaries.md).
 Audit: [technical evidence](docs/experiment-008-technical-evidence-report.md) ·
-[live evaluation](docs/experiment-008-live-evaluation-report.md).
+[live evaluation](docs/experiment-008-live-evaluation-report.md) ·
+[remediation evidence](docs/experiment-008-final-remediation-evidence.md).
+
+### Experiment 009: AI evaluation and release control
+
+Experiment 009 is **implemented**. It adds versioned release manifests, offline
+evaluation, baseline comparison, deterministic promotion gates, human approval,
+synthetic canary, and rollback—so a candidate that improves aggregate accuracy
+can still be **REJECTED** for a critical financial-safety regression, and incomplete
+evidence yields **HOLD**. The LLM never decides its own release eligibility.
+Real-model candidate evaluation requires credentials; otherwise it is marked
+INCOMPLETE (never mock-substituted). Protocol:
+[Experiment 009](experiments/experiment_009/README.md).
+ADR: [0010](docs/adr/0010-ai-release-control-and-promotion-gates.md).
+Evidence: [technical evidence report](docs/experiment-009-technical-evidence-report.md).
 
 ## Architecture at a glance
 
@@ -132,7 +147,8 @@ Client / test runner
         v
     FastAPI Transaction API (+ /investigations)
         |
-        +-- PostgreSQL (counters, accounts, ledger, payments, outbox, ai_investigations)
+        +-- PostgreSQL (counters, accounts, ledger, payments, outbox,
+        |               ai_investigations, release_control)
         |
         | HTTP                    Outbox Relay ──► RabbitMQ ──► Consumer
         v                                                      |
@@ -144,8 +160,9 @@ Client / test runner
                                                + consumer DB (experiments_consumer)
 
 Investigation Service ──► Deterministic | AI Agent ──► Tool Gateway ──► Policy ──► Approval
+Release Control ──► Manifest ──► Offline Eval ──► Gates ──► Approval ──► Synthetic Canary
 Experiment runners exercise failure and recovery strategies
-and record local + broker + consumer + downstream + investigation evidence.
+and record local + broker + consumer + downstream + investigation + release evidence.
 ```
 
 Kafka and additional messaging platforms remain deferred until a later experiment needs them.

@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE",
+  "reason": "credentials_absent",
+  "note": "No mock substitution. Historical Exp008 cells are not reused as Exp009 evals."
+}

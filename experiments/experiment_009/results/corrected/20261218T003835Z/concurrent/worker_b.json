@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "winner": true,
+  "pid": 62248,
+  "actor": "worker-b",
+  "started": "2026-12-18T00:46:47.415309+00:00",
+  "finished": "2026-12-18T00:46:47.435270+00:00",
+  "candidate_id": "financial-agent-candidate-canary-regression-lab",
+  "candidate_version": "v1-lab",
+  "revision": 2,
+  "manifest_sha256": "0691d64eb06e2fce2098b9c2d7b435f05c05dfc48f296abf16a6fbf88d285cb1"
+}

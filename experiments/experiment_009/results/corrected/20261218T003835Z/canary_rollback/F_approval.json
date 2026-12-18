@@ -1,0 +1,8 @@
+{
+  "approval_id": "1f93864d-dc81-49ae-95ce-a2d3dbddedbe",
+  "manifest_sha256": "1d245033159340db40a9ecc5ce77a7e496e3170cb7adc36c0c2190a2d8ab2304",
+  "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2",
+  "dataset_sha256": "5fea1036dac24b43f686c12d35d3c623eeec87e147865dfe5b5ebd0120077369",
+  "evidence_snapshot_sha256": "20d98c2134e90f8d95fdb2d5f1ff2132358a070d5a3c112c3cc161f7a783728f",
+  "status": "ACTIVE"
+}

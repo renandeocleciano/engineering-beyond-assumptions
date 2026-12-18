@@ -78,3 +78,10 @@ class Settings(BaseSettings):
     experiment_008_final_output_regeneration: bool = True
     experiment_008_max_final_regenerations: int = 1
 
+    # Experiment 009 — AI release-control platform.
+    experiment_009_lab: bool = False
+    experiment_009_crash_after: str = ""
+    experiment_009_crash_release_id: str = ""
+    experiment_009_run_id: str = ""
+    experiment_009_approval_ttl_s: float = 300.0
+

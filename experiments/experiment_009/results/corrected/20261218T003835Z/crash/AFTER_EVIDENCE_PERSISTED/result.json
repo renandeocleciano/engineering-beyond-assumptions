@@ -1,0 +1,63 @@
+{
+  "scenario": "AFTER_EVIDENCE_PERSISTED",
+  "mode": "promote",
+  "pid": 57535,
+  "exit_code": 33,
+  "hard_os_exit": true,
+  "started_at": "2026-12-18T00:38:48.797180+00:00",
+  "finished_at": "2026-12-18T00:38:53.100706+00:00",
+  "marker": {
+    "phase": "starting",
+    "pid": 57535,
+    "checkpoint": "AFTER_EVIDENCE_PERSISTED",
+    "mode": "promote",
+    "ts": "2026-12-18T00:38:49.074548+00:00"
+  },
+  "stdout_tail": "",
+  "recovery": {
+    "scenario": "AFTER_EVIDENCE_PERSISTED",
+    "recovery_action": "inspect_only",
+    "candidate": {
+      "id": null,
+      "state": null,
+      "candidate_id": null,
+      "active_flag": null
+    },
+    "evaluations": [
+      {
+        "run_id": "crash-eval-57535",
+        "status": "COMPLETED",
+        "evidence_sha256": "e9e5e99ce31dc39b747cb59e65383724ab9d5fe65bd1baf08e2e4e5ce31d55ed"
+      }
+    ],
+    "snapshots": 1,
+    "approvals": [],
+    "transitions": [
+      {
+        "from": "REGISTERED",
+        "to": "EVALUATING",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "EVALUATING",
+        "to": "EVALUATED",
+        "actor": "exp009-runner"
+      }
+    ],
+    "active": {
+      "candidate_id": null,
+      "revision": null,
+      "manifest_sha256": null
+    },
+    "rollbacks": [],
+    "recovered_at": "2026-12-18T00:38:53.100367+00:00"
+  },
+  "verified": {
+    "process_exited_33": true,
+    "durable_state_readable": true,
+    "evidence_durable": true,
+    "approval_durable": true,
+    "rollback_recovered": true,
+    "not_promoted_before_cas": true
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "scenario": "BEFORE_PROMOTION_COMMIT",
+  "mode": "promote",
+  "pid": 57573,
+  "exit_code": 33,
+  "hard_os_exit": true,
+  "started_at": "2026-12-18T00:38:57.540984+00:00",
+  "finished_at": "2026-12-18T00:39:02.152428+00:00",
+  "marker": {
+    "phase": "post_approval",
+    "pid": 57573,
+    "candidate_pk": "f5e99493-19fc-451d-a307-66b9bfd9680b",
+    "approval_id": "1f1d97c5-bc56-4243-ae7c-bee5a5f7a288",
+    "state": "APPROVED",
+    "ts": "2026-12-18T00:39:01.867195+00:00"
+  },
+  "stdout_tail": "",
+  "recovery": {
+    "scenario": "BEFORE_PROMOTION_COMMIT",
+    "recovery_action": "resume_or_rollback_canary",
+    "candidate": {
+      "id": "f5e99493-19fc-451d-a307-66b9bfd9680b",
+      "state": "CANARY",
+      "candidate_id": "financial-agent-baseline-deterministic",
+      "active_flag": false
+    },
+    "evaluations": [
+      {
+        "run_id": "crash-eval-57573",
+        "status": "COMPLETED",
+        "evidence_sha256": "1e989d9bb78c7b524d199f39ee64a05027f1e01f874a11ed18d2ef008997fd4c"
+      }
+    ],
+    "snapshots": 1,
+    "approvals": [
+      {
+        "id": "1f1d97c5-bc56-4243-ae7c-bee5a5f7a288",
+        "status": "USED",
+        "policy_sha256": "6ef0c0facbde170933b7d4986b0d9434b63990fa9eecaa7d2f94be488d4472b2"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "REGISTERED",
+        "to": "EVALUATING",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "EVALUATING",
+        "to": "EVALUATED",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "EVALUATED",
+        "to": "ELIGIBLE",
+        "actor": "exp009-runner"
+      },
+      {
+        "from": "ELIGIBLE",
+        "to": "APPROVED",
+        "actor": "lab-approver"
+      },
+      {
+        "from": "APPROVED",
+        "to": "CANARY",
+        "actor": "system"
+      }
+    ],
+    "active": {
+      "candidate_id": null,
+      "revision": null,
+      "manifest_sha256": null
+    },
+    "rollbacks": [],
+    "recovered_at": "2026-12-18T00:39:02.152042+00:00"
+  },
+  "verified": {
+    "process_exited_33": true,
+    "durable_state_readable": true,
+    "evidence_durable": true,
+    "approval_durable": true,
+    "rollback_recovered": true,
+    "not_promoted_before_cas": true
+  }
+}

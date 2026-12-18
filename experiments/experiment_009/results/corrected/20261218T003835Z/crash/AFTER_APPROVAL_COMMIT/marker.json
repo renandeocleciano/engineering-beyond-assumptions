@@ -1,0 +1,1 @@
+{"phase": "post_eval", "pid": 57558, "candidate_pk": "da47c0f2-55e9-411f-91ab-3cd017b70168", "state": "ELIGIBLE", "snapshot_sha": "d8796b245f171f0293219f975f932770684c1e4dc88b218b06462e6d5fc05b63", "disposition": "ELIGIBLE", "checkpoint": "AFTER_APPROVAL_COMMIT", "ts": "2026-12-18T00:38:57.470099+00:00"}

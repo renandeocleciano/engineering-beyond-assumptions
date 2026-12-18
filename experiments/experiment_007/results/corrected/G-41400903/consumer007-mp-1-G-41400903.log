@@ -1,0 +1,14 @@
+2026-12-17 21:28:58,105 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:28:58,114 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=cd0d97f2-ecdd-573e-85cb-8127d0bf75a4 pid=49974
+2026-12-17 21:28:58,127 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:28:58,131 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=4aa62481-7fd7-5a2f-8851-78e504298f14 pid=49974
+2026-12-17 21:28:58,722 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:28:58,725 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=611bb3ad-048e-54be-a27e-03d327db825e pid=49974
+2026-12-17 21:28:59,343 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:28:59,350 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=1c37977e-8546-5256-a055-1c7a4ca7e55c pid=49974
+2026-12-17 21:28:59,361 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:28:59,366 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=639e1425-8b96-5b64-8f2f-68388186afe3 pid=49974
+2026-12-17 21:28:59,377 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:28:59,382 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=4aa62481-7fd7-5a2f-8851-78e504298f14 pid=49974
+2026-12-17 21:28:59,393 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:28:59,398 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=fdfef6e0-2d34-5b84-b5d7-971843877ee4 pid=49974

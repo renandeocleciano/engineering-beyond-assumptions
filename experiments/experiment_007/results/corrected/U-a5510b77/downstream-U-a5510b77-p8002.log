@@ -1,0 +1,15 @@
+INFO:     Started server process [21627]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51926 - "GET /downstream/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51927 - "POST /downstream/lab/reset HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51928 - "POST /downstream/lab/phase HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51931 - "GET /downstream/operations/4cda7d88-6ccf-5cc4-bc81-39b2ae9c8dc8 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51934 - "GET /downstream/operations/4cda7d88-6ccf-5cc4-bc81-39b2ae9c8dc8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51936 - "GET /downstream/metrics HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for background tasks to complete. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21627]

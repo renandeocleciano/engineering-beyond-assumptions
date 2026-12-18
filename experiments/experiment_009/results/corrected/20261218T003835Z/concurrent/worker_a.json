@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "winner": false,
+  "pid": 62247,
+  "actor": "worker-a",
+  "started": "2026-12-18T00:46:47.417928+00:00",
+  "finished": "2026-12-18T00:46:47.436237+00:00",
+  "error": "active_version_conflict",
+  "detail": "active version conflict for scope=lab.investigation: expected_revision=1 observed_revision=2 winner=financial-agent-candidate-canary-regression-lab:v1-lab"
+}

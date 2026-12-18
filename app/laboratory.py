@@ -190,3 +190,35 @@ def reset_experiment_008_state(engine: Engine) -> None:
     truncate_provider_tables()
     truncate_consumer_tables()
     truncate_downstream_tables()
+
+
+def truncate_release_control_tables(engine: Engine) -> None:
+    """Reset Experiment 009 release-control tables only."""
+    require_laboratory_database_url()
+    with engine.begin() as conn:
+        tables: list[str] = []
+        for name in (
+            "release_rollbacks",
+            "release_canary_runs",
+            "release_approvals",
+            "release_evidence_snapshots",
+            "release_evaluation_cells",
+            "release_evaluations",
+            "release_transitions",
+            "release_active_versions",
+            "release_candidates",
+        ):
+            if conn.scalar(text(f"SELECT to_regclass('public.{name}')")) is not None:
+                tables.append(name)
+        if not tables:
+            return
+        conn.execute(text(f"TRUNCATE {', '.join(tables)} RESTART IDENTITY CASCADE"))
+
+
+def reset_experiment_009_state(engine: Engine) -> None:
+    """Truncate release-control + investigation laboratory state for Exp009 scenarios."""
+    truncate_release_control_tables(engine)
+    truncate_payment_tables(engine)
+    truncate_provider_tables()
+    truncate_consumer_tables()
+    truncate_downstream_tables()

@@ -12,6 +12,17 @@ from app.investigations.models import (  # noqa: F401
     AiRecommendation,
     AiToolCall,
 )
+from app.release_control.models import (  # noqa: F401
+    ReleaseActiveVersion,
+    ReleaseApproval,
+    ReleaseCandidate,
+    ReleaseCanaryRun,
+    ReleaseEvaluation,
+    ReleaseEvaluationCell,
+    ReleaseEvidenceSnapshot,
+    ReleaseRollback,
+    ReleaseTransition,
+)
 from app.ledger.models import (  # noqa: F401
     Account,
     Funding,

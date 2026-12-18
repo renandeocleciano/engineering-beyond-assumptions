@@ -1,0 +1,16 @@
+2026-12-17 21:40:59,203 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:40:59,210 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=0e6bdfab-a270-5aea-9e18-c43943d5fec8 pid=58401
+2026-12-17 21:40:59,222 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:40:59,226 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=1366c09d-d5bb-5198-a823-365294c6cb5c pid=58401
+2026-12-17 21:40:59,729 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 503 Service Unavailable"
+2026-12-17 21:40:59,732 INFO lab_checkpoint point=CONSUMER_AFTER_RETRY_SCHEDULE_COMMIT event_id=31613008-901e-5895-9235-2bd48fb599e3 pid=58401
+2026-12-17 21:41:00,384 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:41:00,391 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=d246717f-7d44-5a44-a4f2-43f4ae0eb464 pid=58401
+2026-12-17 21:41:00,403 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:41:00,408 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=e388cae1-276a-569e-9f0e-8352bc9d23fc pid=58401
+2026-12-17 21:41:00,419 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:41:00,423 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=30d19e47-7708-532d-8696-cb1d102f14fa pid=58401
+2026-12-17 21:41:00,434 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:41:00,439 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=0e6bdfab-a270-5aea-9e18-c43943d5fec8 pid=58401
+2026-12-17 21:41:00,450 INFO HTTP Request: POST http://127.0.0.1:8002/downstream/operations "HTTP/1.1 201 Created"
+2026-12-17 21:41:00,456 INFO lab_checkpoint point=CONSUMER_AFTER_EFFECT_BEFORE_ACK event_id=49c017ae-8d76-58fa-9441-64ee36fa156f pid=58401
